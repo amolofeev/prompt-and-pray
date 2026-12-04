@@ -89,29 +89,31 @@ command -v jq  >/dev/null || die "нужен jq"
 DS_LIST="$(gcx datasources list -o json 2>/dev/null \
   | jq -s 'map(select(has("datasources")))|last|.datasources // []')"
 
-PROM_DS="$(jq -c '[.[] | select(.type == "prometheus")]' <<<"$DS_LIST")"
-[[ "$(jq 'length' <<<"$PROM_DS")" != "0" ]] || die "не найдено ни одного prometheus-датасорса"
+PROM_DS="$(printf '%s' "$DS_LIST" | jq -c '[.[] | select(.type == "prometheus")]')"
+[[ "$(printf '%s' "$PROM_DS" | jq 'length')" != "0" ]] || die "не найдено ни одного prometheus-датасорса"
 
 # --- цели по каждому датасорсу --------------------------------------------
 TARGETS='[]'
 WARNINGS='[]'
 
 while IFS= read -r ds; do
-  uid="$(jq -r '.uid' <<<"$ds")"
-  name="$(jq -r '.name' <<<"$ds")"
+  uid="$(printf '%s' "$ds" | jq -r '.uid')"
+  name="$(printf '%s' "$ds" | jq -r '.name')"
 
-  up_json="$(gcx metrics query -d "$uid" 'count by(job,instance) (up)' \
-               "${TIME_ARGS[@]}" -o json 2>/dev/null \
+  # Берём сам `up` (0/1), а не count(...): count вернул бы число серий (1),
+  # и лежащая цель выглядела бы живой.
+  up_json="$(gcx metrics query -d "$uid" 'up' \
+               ${TIME_ARGS[@]+"${TIME_ARGS[@]}"} -o json 2>/dev/null \
              | jq -s 'map(select(has("data")))|last // {}')" || up_json='{}'
 
-  if [[ "$(jq -r '.status // empty' <<<"$up_json")" != "success" ]]; then
-    WARNINGS="$(jq -c --arg ds "$name" --arg uid "$uid" \
-      '. + [{ds: $ds, uid: $uid, error: "запрос up не удался"}]' <<<"$WARNINGS")"
+  if [[ "$(printf '%s' "$up_json" | jq -r '.status // empty')" != "success" ]]; then
+    WARNINGS="$(printf '%s' "$WARNINGS" | jq -c --arg ds "$name" --arg uid "$uid" \
+      '. + [{ds: $ds, uid: $uid, error: "запрос up не удался"}]')"
     continue
   fi
 
   uname_json="$(gcx metrics query -d "$uid" 'node_uname_info' \
-                  "${TIME_ARGS[@]}" -o json 2>/dev/null \
+                  ${TIME_ARGS[@]+"${TIME_ARGS[@]}"} -o json 2>/dev/null \
                 | jq -s 'map(select(has("data")))|last // {}')" || uname_json='{}'
 
   chunk="$(jq -nc \
@@ -156,72 +158,59 @@ while IFS= read -r ds; do
       ]')"
 
   TARGETS="$(jq -nc --argjson a "$TARGETS" --argjson b "$chunk" '$a + $b')"
-done < <(jq -c '.[]' <<<"$PROM_DS")
+done < <(printf '%s' "$PROM_DS" | jq -c '.[]')
 
-TARGETS="$(jq -c '
+TARGETS="$(printf '%s' "$TARGETS" | jq -c '
   map(. + {
     selector: ("{job=\"" + .job + "\",instance=\"" + .instance + "\"}"),
     key: (.ds_name + ":" + "{job=\"" + .job + "\",instance=\"" + .instance + "\"}")
   })
-  | sort_by(.ds_name, .job, .instance)' <<<"$TARGETS")"
+  | sort_by(.ds_name, .job, .instance)')"
 
 # --- JSON ------------------------------------------------------------------
 if [[ "$JSON" == "1" ]]; then
   jq -n --arg mode "$MODE" --arg time "$TIME" --arg since "$SINCE" \
         --arg from "$FROM" --arg to "$TO" --arg step "$STEP" \
-        --argjson ds "$DS_LIST" --argjson t "$TARGETS" --argjson w "$WARNINGS" \
+        --argjson w "$WARNINGS" \
+        --slurpfile ds <(printf '%s' "$DS_LIST") \
+        --slurpfile t  <(printf '%s' "$TARGETS") \
     '{query: {mode: $mode, time: $time, since: $since, from: $from, to: $to, step: $step},
-      datasources: $ds, targets: $t, warnings: $w}'
+      datasources: ($ds[0] // []), targets: ($t[0] // []), warnings: $w}'
   exit 0
 fi
 
 # --- человеческий вывод ----------------------------------------------------
-md_table() {
-  awk -F'\t' '
-    NR == 1 { printf "|"; for (i=1;i<=NF;i++) printf " %s |", $i; printf "\n|";
-              for (i=1;i<=NF;i++) printf "---|"; printf "\n"; next }
-    { printf "|"; for (i=1;i<=NF;i++) printf " %s |", $i; printf "\n" }
-  '
-}
+# Плоские строки: поля через "|". Шапка (# fields: ...) объясняет порядок,
+# дальше вывод можно накрыть "| sort | uniq". Смысл важнее структуры.
+# Большие JSON гоним пайпом, а не here-string (тот создаёт временный файл).
+echo "# $CONTEXT"
 
-echo "$CONTEXT"
 echo
+echo "# DATASOURCES"
+echo "# fields: name|uid|type|url|default"
+printf '%s' "$DS_LIST" | jq -r '
+  .[] | [ .name, .uid, .type, (.url // "-"),
+          (if .default then "yes" else "no" end) ]
+  | join("|")'
 
-echo "== DATASOURCES =="
-echo
-{
-  printf 'name\tuid\ttype\turl\tdefault\ttargets\n'
-  while IFS= read -r ds; do
-    name="$(jq -r '.name' <<<"$ds")"
-    uid="$(jq -r '.uid' <<<"$ds")"
-    type="$(jq -r '.type' <<<"$ds")"
-    url="$(jq -r '.url' <<<"$ds")"
-    def="$(jq -r 'if .default then "yes" else "no" end' <<<"$ds")"
-    if [[ "$type" == "prometheus" ]]; then
-      cnt="$(jq --arg n "$name" '[.[] | select(.ds_name == $n)] | length' <<<"$TARGETS")"
-    else
-      cnt="-"
-    fi
-    printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$uid" "$type" "$url" "$def" "$cnt"
-  done < <(jq -c '.[]' <<<"$DS_LIST")
-} | md_table
-
-if [[ "$(jq 'length' <<<"$WARNINGS")" != "0" ]]; then
+if [[ "$(printf '%s' "$WARNINGS" | jq 'length')" != "0" ]]; then
   echo
-  echo "== ПРЕДУПРЕЖДЕНИЯ =="
-  jq -r '.[] | "- \(.ds) (\(.uid)): \(.error)"' <<<"$WARNINGS"
+  echo "# WARNINGS"
+  echo "# fields: level|ds|uid|error"
+  printf '%s' "$WARNINGS" | jq -r '.[] | "warn|\(.ds)|\(.uid)|\(.error)"'
 fi
 
 echo
-echo "== TARGETS  (цели скрейпа за запрошенное время) =="
-echo
+echo "# TARGETS  (цели скрейпа за запрошенное время)"
 if [[ "$MODE" == "range" ]]; then
-  jq -r '["datasource_name","datasource_uid","job","nodename","instance","host","up","first_seen","last_seen","points"],
-         (.[] | [.ds_name,.ds_uid,.job,.nodename,.instance,.host,.up,
-                 (.first_seen // "-"),(.last_seen // "-"),(.points|tostring)])
-         | @tsv' <<<"$TARGETS" | md_table
+  echo "# fields: ds_name|ds_uid|job|nodename|instance|host|up|first_seen|last_seen|points"
+  printf '%s' "$TARGETS" | jq -r '
+    .[] | [ .ds_name, .ds_uid, .job, .nodename, .instance, .host, .up,
+            (.first_seen // "-"), (.last_seen // "-"), (.points | tostring) ]
+    | join("|")'
 else
-  jq -r '["datasource_name","datasource_uid","job","nodename","instance","host","up"],
-         (.[] | [.ds_name,.ds_uid,.job,.nodename,.instance,.host,.up])
-         | @tsv' <<<"$TARGETS" | md_table
+  echo "# fields: ds_name|ds_uid|job|nodename|instance|host|up"
+  printf '%s' "$TARGETS" | jq -r '
+    .[] | [ .ds_name, .ds_uid, .job, .nodename, .instance, .host, .up ]
+    | join("|")'
 fi

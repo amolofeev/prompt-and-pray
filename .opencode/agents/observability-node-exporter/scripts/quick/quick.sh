@@ -75,13 +75,13 @@ TIME_ARGS=()
 
 # Первая серия результата (вектор из одного значения).
 qval() {
-  gcx metrics query -d "$DS_UID" "$1" "${TIME_ARGS[@]}" -o json 2>/dev/null \
+  gcx metrics query -d "$DS_UID" "$1" ${TIME_ARGS[@]+"${TIME_ARGS[@]}"} -o json 2>/dev/null \
     | jq -s -r 'map(select(has("data")))|last|.data.result[0].value[1] // empty'
 }
 
 # Максимум по нескольким сериям (напр. несколько ФС с mountpoint="/").
 qmax() {
-  gcx metrics query -d "$DS_UID" "$1" "${TIME_ARGS[@]}" -o json 2>/dev/null \
+  gcx metrics query -d "$DS_UID" "$1" ${TIME_ARGS[@]+"${TIME_ARGS[@]}"} -o json 2>/dev/null \
     | jq -s -r 'map(select(has("data")))|last
         | [.data.result[]? | (.value[1]|tonumber? // empty)] | if length==0 then empty else max end'
 }

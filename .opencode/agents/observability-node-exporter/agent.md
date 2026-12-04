@@ -60,10 +60,14 @@ CPU — по режимам, сеть — в бит/с, swap при нулево
 .opencode/agents/observability-node-exporter/scripts/discover.sh
 ```
 
-Вывод — две таблицы:
+Вывод — плоские строки с полями через `|`, с шапкой и подсказкой по колонкам
+(строки `# fields: …`). Два блока:
 
-- **DATASOURCES** — `name | uid | type | url | default | targets`;
-- **TARGETS** — `datasource_name | datasource_uid | job | nodename | instance | host | up`.
+- **# DATASOURCES** — `name|uid|type|url|default`;
+- **# TARGETS** — `ds_name|ds_uid|job|nodename|instance|host|up` (в режиме
+  диапазона ещё `first_seen|last_seen|points`).
+
+Строки одной цели можно накрыть `| sort | uniq` — формат для этого и сделан.
 
 Дальше:
 

@@ -121,18 +121,21 @@ init_query() {
 # --- запросы ---------------------------------------------------------------
 # Возвращает последний JSON-документ с .data (отбрасывает hint-строку gcx).
 q() {
-  gcx metrics query -d "$DS_UID" "$1" "${TIME_ARGS[@]}" -o json 2>/dev/null \
+  gcx metrics query -d "$DS_UID" "$1" ${TIME_ARGS[@]+"${TIME_ARGS[@]}"} -o json 2>/dev/null \
     | jq -s 'map(select(has("data")))|last // {}'
 }
 
-# Разворачивает плейсхолдеры __RATE__, __SEL__, __SELn__ (без eval).
+# Разворачивает плейсхолдеры __RATE__, __SEL__, __SELn__ (без eval-выполнения
+# пользовательских данных). Совместимо с bash 3.2 (macOS): не используем
+# [[ -v ]] (4.2+) и не полагаемся на ${!v+set}. Индекс i — наш, числовой.
 expand_expr() {
-  local e="$1" v i=1
+  local e="$1" i=1 val
   e="${e//__RATE__/$RATE}"
   e="${e//__SEL__/$SEL}"
-  while [[ -v "SEL$i" ]]; do
-    v="SEL$i"
-    e="${e//__${v}__/${!v}}"
+  while eval "val=\${SEL$i+set}"; do
+    [ -n "$val" ] || break
+    eval "val=\${SEL$i}"
+    e="${e//__SEL${i}__/$val}"
     i=$((i + 1))
   done
   printf '%s' "$e"
