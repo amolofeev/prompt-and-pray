@@ -70,11 +70,11 @@ Prometheus отдаёт время в UTC как есть.
 
 ## Шаг 0 — discover.sh
 
-Вводный скрипт. Ничего не сужает: перечисляет все датасорсы и все цели
-скрейпа на заданный момент или за интервал.
+Вводный скрипт. Даёт два блока плоскими строками: какие prometheus-датасорсы
+есть и какие узлы в них видны.
 
 ```bash
-.opencode/agents/observability-node-exporter/scripts/discover.sh                          # сейчас
+.opencode/agents/observability-node-exporter/scripts/discover.sh                          # последний час
 .opencode/agents/observability-node-exporter/scripts/discover.sh --time 2026-12-04T00:00:00Z
 .opencode/agents/observability-node-exporter/scripts/discover.sh --since 6h               # последние 6 часов
 .opencode/agents/observability-node-exporter/scripts/discover.sh --from 2026-12-03T18:00:00Z --to 2026-12-04T00:00:00Z
@@ -84,17 +84,21 @@ Prometheus отдаёт время в UTC как есть.
 
 Вывод:
 
-- **DATASOURCES** — `name | uid | type | url | default | targets`;
-- **TARGETS** — `datasource_name | datasource_uid | job | nodename | instance | host | up`
-  (в режиме диапазона добавляются `first_seen | last_seen | points`).
+- **DATASOURCES** — `name|uid|type|url|default`;
+- **NODE_INFO** — `ds_name|instance|job|nodename`.
 
-Набор целей и значения меток зависят от времени: таргет мог быть выключен,
-контейнер перезапускался и менял `instance`/`nodename`. Поэтому discovery
-принимает те же временные флаги, что `gcx metrics query`.
+Узлы берутся из `node_uname_info` одним запросом на датасорс
+(`count by (job,instance,nodename)`). Одна строка = один набор
+`(instance, job, nodename)` за окно. При перезапуске контейнера меняется
+`nodename` — это отдельная строка; так и задумано. Набор и значения меток
+зависят от времени, поэтому discovery принимает те же временные флаги, что
+`gcx metrics query`.
 
 `nodename` есть только у `node_uname_info`; у рабочих метрик (`node_cpu_*`,
 `node_memory_*`, `node_filesystem_*`) его нет. Поэтому в PromQL фильтруют по
-`job` + `instance`, а `nodename` — дополнительный признак цели.
+`job` + `instance`, а `nodename` — человекочитаемый алиас узла.
+`instance`/`nodename` — значения как есть: в одном окружении `instance` может
+быть IP, в другом — имя; не типизируй их на словах.
 
 ## Шаг 1 — quick/quick.sh (строка 1 целиком)
 
