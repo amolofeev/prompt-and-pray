@@ -1,0 +1,3024 @@
+{
+  "dashboard": {
+    "uid": "rYdddlPWk",
+    "title": "Node Exporter Full",
+    "variables": [
+      {
+        "name": "ds_prometheus",
+        "label": "Datasource",
+        "kind": "DatasourceVariable",
+        "query": null
+      },
+      {
+        "name": "job",
+        "label": "Job",
+        "kind": "QueryVariable",
+        "query": "label_values(node_uname_info, job)"
+      },
+      {
+        "name": "nodename",
+        "label": "Nodename",
+        "kind": "QueryVariable",
+        "query": "label_values(node_uname_info{job=\"$job\"}, nodename)"
+      },
+      {
+        "name": "node",
+        "label": "Instance",
+        "kind": "QueryVariable",
+        "query": "label_values(node_uname_info{job=\"$job\", nodename=\"$nodename\"}, instance)"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "index": 1,
+      "title": "Quick CPU / Mem / Disk",
+      "collapse": false,
+      "panels": [
+        {
+          "id": "panel-323",
+          "title": "Pressure",
+          "type": "bargauge",
+          "unit": "percentunit",
+          "description": "Resource pressure via PSI",
+          "description_ru": "Давление на ресурсы по PSI (CPU/Mem/IO/Irq): доля времени, когда задачи ждут ресурс.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_pressure_cpu_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU",
+              "instant": true
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_pressure_memory_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Mem",
+              "instant": true
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_pressure_io_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "I/O",
+              "instant": true
+            },
+            {
+              "refId": "D",
+              "expr": "rate(node_pressure_irq_stalled_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Irq",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-20",
+          "title": "CPU Busy",
+          "type": "gauge",
+          "unit": "percent",
+          "description": "Overall CPU busy percentage (averaged across all cores)",
+          "description_ru": "Общая занятость CPU в % (среднее по ядрам), считается как 1 − idle.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\",instance=\"$node\",job=\"$job\"}[$__rate_interval])))",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-155",
+          "title": "Sys Load",
+          "type": "gauge",
+          "unit": "percent",
+          "description": "System load over all CPU cores together",
+          "description_ru": "Load average (1m), пересчитанный в % от числа ядер: >100% — очередь на CPU.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "scalar(node_load1{instance=\"$node\",job=\"$job\"}) * 100 / count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu))",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-16",
+          "title": "RAM Used",
+          "type": "gauge",
+          "unit": "percent",
+          "description": "Real RAM usage excluding cache and reclaimable memory",
+          "description_ru": "Реально занятая RAM в % (MemTotal − MemAvailable), без кешей и reclaimable.",
+          "queries": [
+            {
+              "refId": "B",
+              "expr": "clamp_min((1 - (node_memory_MemAvailable_bytes{instance=\"$node\", job=\"$job\"} / node_memory_MemTotal_bytes{instance=\"$node\", job=\"$job\"})) * 100, 0)",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-21",
+          "title": "SWAP Used",
+          "type": "gauge",
+          "unit": "percent",
+          "description": "Percentage of swap space currently used by the system",
+          "description_ru": "Занятость swap в %; при SwapTotal=0 даёт 0 (swap выключен).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"} > bool 0) * ((node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_SwapFree_bytes{instance=\"$node\",job=\"$job\"}) / (node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"})) * 100",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-154",
+          "title": "Root FS Used",
+          "type": "gauge",
+          "unit": "percent",
+          "description": "Used Root FS",
+          "description_ru": "Заполнение корневой ФС / в %.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "( (node_filesystem_size_bytes{instance=\"$node\", job=\"$job\", mountpoint=\"/\", fstype!=\"rootfs\"} - node_filesystem_avail_bytes{instance=\"$node\", job=\"$job\", mountpoint=\"/\", fstype!=\"rootfs\"}) / node_filesystem_size_bytes{instance=\"$node\", job=\"$job\", mountpoint=\"/\", fstype!=\"rootfs\"} ) * 100",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-14",
+          "title": "CPU Cores",
+          "type": "stat",
+          "unit": "short",
+          "description": "",
+          "description_ru": "Число ядер CPU.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu))",
+              "legend": "__auto",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-75",
+          "title": "RAM Total",
+          "type": "stat",
+          "unit": "bytes",
+          "description": "",
+          "description_ru": "Всего RAM в байтах.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-18",
+          "title": "SWAP Total",
+          "type": "stat",
+          "unit": "bytes",
+          "description": "",
+          "description_ru": "Всего swap в байтах (0 = swap выключен).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-23",
+          "title": "RootFS Total",
+          "type": "stat",
+          "unit": "bytes",
+          "description": "",
+          "description_ru": "Общий размер корневой ФС в байтах.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filesystem_size_bytes{instance=\"$node\",job=\"$job\",mountpoint=\"/\",fstype!=\"rootfs\"}",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        },
+        {
+          "id": "panel-15",
+          "title": "Uptime",
+          "type": "stat",
+          "unit": "s",
+          "description": "",
+          "description_ru": "Uptime — время с загрузки (с).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_time_seconds{instance=\"$node\",job=\"$job\"} - node_boot_time_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "",
+              "instant": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "Basic CPU / Mem / Net / Disk",
+      "collapse": false,
+      "panels": [
+        {
+          "id": "panel-77",
+          "title": "CPU Basic",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "CPU time spent busy vs idle, split by activity type",
+          "description_ru": "CPU busy vs idle по типам активности: system, user, iowait, IRQ, прочее, idle (доли, а не %).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "avg(rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\", mode=\"system\"}[$__rate_interval]))",
+              "legend": "Busy System",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "avg(rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\", mode=\"user\"}[$__rate_interval]))",
+              "legend": "Busy User",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "avg(rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\", mode=\"iowait\"}[$__rate_interval]))",
+              "legend": "Busy Iowait",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "avg(sum without(mode) (rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\", mode=~\".*irq\"}[$__rate_interval])))",
+              "legend": "Busy IRQs",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "avg(sum without (mode) (rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\", mode!='idle',mode!='user',mode!='system',mode!='iowait',mode!='irq',mode!='softirq'}[$__rate_interval])))",
+              "legend": "Busy Other",
+              "instant": false
+            },
+            {
+              "refId": "F",
+              "expr": "avg(rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\", mode=\"idle\"}[$__rate_interval]))",
+              "legend": "Idle",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-78",
+          "title": "Memory Basic",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "RAM and swap usage overview, including caches",
+          "description_ru": "Память и swap: total, used, cache+buffer, free, swap used (байты).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Total",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_MemFree_bytes{instance=\"$node\",job=\"$job\"} - (node_memory_Cached_bytes{instance=\"$node\",job=\"$job\"} + node_memory_Buffers_bytes{instance=\"$node\",job=\"$job\"} + node_memory_SReclaimable_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "Used",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_Cached_bytes{instance=\"$node\",job=\"$job\"} + node_memory_Buffers_bytes{instance=\"$node\",job=\"$job\"} + node_memory_SReclaimable_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Cache + Buffer",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_memory_MemFree_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Free",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "(node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_SwapFree_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "Swap used",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-74",
+          "title": "Network Traffic Basic",
+          "type": "timeseries",
+          "unit": "bps",
+          "description": "Per-interface network traffic (receive and transmit) in bits per second",
+          "description_ru": "Сетевой трафик по интерфейсам: rx/tx в бит/с.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])*8",
+              "legend": "Rx {{device}}",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])*8",
+              "legend": "Tx {{device}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-152",
+          "title": "Disk Space Used Basic",
+          "type": "timeseries",
+          "unit": "percent",
+          "description": "Percentage of filesystem space used for each mounted device",
+          "description_ru": "Заполнение каждой ФС в % по mountpoint.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "((node_filesystem_size_bytes{instance=\"$node\", job=\"$job\", device!~'rootfs'} - node_filesystem_avail_bytes{instance=\"$node\", job=\"$job\", device!~'rootfs'}) / node_filesystem_size_bytes{instance=\"$node\", job=\"$job\", device!~'rootfs'}) * 100",
+              "legend": "{{mountpoint}}",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "CPU / Memory / Net / Disk",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-3",
+          "title": "CPU",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "CPU time usage split by state, normalized across all CPU cores",
+          "description_ru": "CPU по режимам (system/user/nice/iowait/irq/softirq/steal/idle), нормировано на число ядер.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"system\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "System - Processes executing in kernel mode",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"user\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "User - Normal processes executing in user mode",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"nice\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "Nice - Niced processes executing in user mode",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"iowait\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "Iowait - Waiting for I/O to complete",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"irq\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "Irq - Servicing interrupts",
+              "instant": false
+            },
+            {
+              "refId": "F",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"softirq\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "Softirq - Servicing softirqs",
+              "instant": false
+            },
+            {
+              "refId": "G",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"steal\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "Steal - Time spent in other operating systems when running in a virtualized environment",
+              "instant": false
+            },
+            {
+              "refId": "H",
+              "expr": "sum(rate(node_cpu_seconds_total{mode=\"idle\",instance=\"$node\",job=\"$job\"}[$__rate_interval])) / scalar(count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu)))",
+              "legend": "Idle - Waiting for something to happen",
+              "instant": false
+            },
+            {
+              "refId": "I",
+              "expr": "sum by(instance) (rate(node_cpu_guest_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])) / on(instance) group_left sum by (instance)((rate(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]))) > 0",
+              "legend": "Guest CPU usage",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-24",
+          "title": "Memory",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Breakdown of physical memory and swap usage. Hardware-detected memory errors are also displayed",
+          "description_ru": "Разбивка памяти: apps, page tables, swap cache, slab, cache, buffers, free, swap used, hardware corrupted.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_MemFree_bytes{instance=\"$node\",job=\"$job\"} - node_memory_Buffers_bytes{instance=\"$node\",job=\"$job\"} - node_memory_Cached_bytes{instance=\"$node\",job=\"$job\"} - node_memory_Slab_bytes{instance=\"$node\",job=\"$job\"} - node_memory_PageTables_bytes{instance=\"$node\",job=\"$job\"} - node_memory_SwapCached_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Apps - Memory used by user-space applications",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_PageTables_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "PageTables - Memory used to map between virtual and physical memory addresses",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_SwapCached_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "SwapCache - Memory that keeps track of pages that have been fetched from swap but not yet been modified",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_memory_Slab_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Slab - Memory used by the kernel to cache data structures for its own use (caches like inode, dentry, etc)",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "node_memory_Cached_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Cache - Parked file data (file content) cache",
+              "instant": false
+            },
+            {
+              "refId": "F",
+              "expr": "node_memory_Buffers_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Buffers - Block device (e.g. harddisk) cache",
+              "instant": false
+            },
+            {
+              "refId": "G",
+              "expr": "node_memory_MemFree_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Unused - Free memory unassigned",
+              "instant": false
+            },
+            {
+              "refId": "H",
+              "expr": "(node_memory_SwapTotal_bytes{instance=\"$node\",job=\"$job\"} - node_memory_SwapFree_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "Swap - Swap space used",
+              "instant": false
+            },
+            {
+              "refId": "I",
+              "expr": "node_memory_HardwareCorrupted_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Hardware Corrupted - Amount of RAM that the kernel identified as corrupted / not working",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-84",
+          "title": "Network Traffic",
+          "type": "timeseries",
+          "unit": "bps",
+          "description": "Incoming and outgoing network traffic per interface",
+          "description_ru": "Сетевой трафик rx/tx по интерфейсам в бит/с.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])*8",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])*8",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-338",
+          "title": "Network Saturation",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "Network interface utilization as a percentage of its maximum capacity",
+          "description_ru": "Насыщение интерфейса: доля от максимальной скорости линка (rx/tx).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(node_network_speed_bytes{instance=\"$node\",job=\"$job\"} > bool 0) * (rate(node_network_receive_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) / node_network_speed_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "(node_network_speed_bytes{instance=\"$node\",job=\"$job\"} > bool 0) * (rate(node_network_transmit_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) / node_network_speed_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-229",
+          "title": "Disk IOps",
+          "type": "timeseries",
+          "unit": "iops",
+          "description": "Disk I/O operations per second for each device",
+          "description_ru": "IOPS диска: завершённые чтения/записи в секунду по устройствам.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_reads_completed_total{instance=\"$node\",job=\"$job\",device=~\"[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+\"}[$__rate_interval])",
+              "legend": "{{device}} - Read",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_writes_completed_total{instance=\"$node\",job=\"$job\",device=~\"[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+\"}[$__rate_interval])",
+              "legend": "{{device}} - Write",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-42",
+          "title": "Disk Throughput",
+          "type": "timeseries",
+          "unit": "Bps",
+          "description": "Disk I/O throughput per device",
+          "description_ru": "Throughput диска: байты чтения/записи в секунду по устройствам.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_read_bytes_total{instance=\"$node\",job=\"$job\",device=~\"[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+\"}[$__rate_interval])",
+              "legend": "{{device}} - Read",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_written_bytes_total{instance=\"$node\",job=\"$job\",device=~\"[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+\"}[$__rate_interval])",
+              "legend": "{{device}} - Write",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-43",
+          "title": "Filesystem Space Available",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Amount of available disk space per mounted filesystem, excluding rootfs. Based on block availability to non-root users",
+          "description_ru": "Свободное место на ФС в байтах по mountpoint.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filesystem_avail_bytes{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+              "legend": "{{mountpoint}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-156",
+          "title": "Filesystem Used",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Disk usage (used = total - available) per mountpoint",
+          "description_ru": "Занятое место на ФС в байтах (size − avail) по mountpoint.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filesystem_size_bytes{instance=\"$node\",job=\"$job\",device!~'rootfs'} - node_filesystem_avail_bytes{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+              "legend": "{{mountpoint}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-127",
+          "title": "Disk I/O Utilization",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "Percentage of time the disk was actively processing I/O operations",
+          "description_ru": "Занятость диска: доля времени, когда устройство активно обслуживало IO.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_io_time_seconds_total{instance=\"$node\",job=\"$job\",device=~\"[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+\"} [$__rate_interval])",
+              "legend": "{{device}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-322",
+          "title": "Pressure Stall Information",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "How often tasks experience CPU, memory, or I/O delays. 'Some' indicates partial slowdown; 'Full' indicates all tasks are stalled. Based on Linux PSI metrics: https://docs.kernel.org/accounting/psi.html",
+          "description_ru": "PSI: some/full по CPU, памяти и IO — насколько задачи стоят в ожидании.",
+          "queries": [
+            {
+              "refId": "CPU some",
+              "expr": "rate(node_pressure_cpu_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU - Some",
+              "instant": false
+            },
+            {
+              "refId": "Memory some",
+              "expr": "rate(node_pressure_memory_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Memory - Some",
+              "instant": false
+            },
+            {
+              "refId": "Memory full",
+              "expr": "rate(node_pressure_memory_stalled_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Memory - Full",
+              "instant": false
+            },
+            {
+              "refId": "I/O some",
+              "expr": "rate(node_pressure_io_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "I/O - Some",
+              "instant": false
+            },
+            {
+              "refId": "I/O full",
+              "expr": "rate(node_pressure_io_stalled_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "I/O - Full",
+              "instant": false
+            },
+            {
+              "refId": "A",
+              "expr": "rate(node_pressure_irq_stalled_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "IRQ - Full",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "Memory Meminfo",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-135",
+          "title": "Memory Committed",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Displays committed memory usage versus the system's commit limit. Exceeding the limit is allowed under Linux overcommit policies but may increase OOM risks under high load",
+          "description_ru": "Committed_AS против CommitLimit: сколько памяти обещано процессам и предел.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_Committed_AS_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Committed_AS – Memory promised to processes (not necessarily used)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_CommitLimit_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "CommitLimit - Max allowable committed memory",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-130",
+          "title": "Memory Writeback and Dirty",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Memory currently dirty (modified but not yet written to disk), being actively written back, or held by writeback buffers. High dirty or writeback memory may indicate disk I/O pressure or delayed flushing",
+          "description_ru": "Dirty/Writeback память: изменённые страницы, ждущие и идущие на диск.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_Writeback_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Writeback – Memory currently being flushed to disk",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_WritebackTmp_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "WritebackTmp – FUSE temporary writeback buffers",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_Dirty_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Dirty – Memory marked dirty (pending write to disk)",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_memory_NFS_Unstable_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "NFS Unstable – Pages sent to NFS server, awaiting storage commit",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-131",
+          "title": "Memory Slab",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Kernel slab memory usage, separated into reclaimable and non-reclaimable categories. Reclaimable memory can be freed under memory pressure (e.g., caches), while unreclaimable memory is locked by the kernel for core functions",
+          "description_ru": "Slab-память ядра: reclaimable и unreclaimable.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_SUnreclaim_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "SUnreclaim – Non-reclaimable slab memory (kernel objects)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_SReclaimable_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "SReclaimable – Potentially reclaimable slab memory (e.g., inode cache)",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-138",
+          "title": "Memory Shared and Mapped",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Memory used for mapped files (such as libraries) and shared memory (shmem and tmpfs), including variants backed by huge pages",
+          "description_ru": "Mapped и Shmem: память под mmap-файлы и разделяемую память/tmpfs.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_Mapped_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Mapped – Memory mapped from files (e.g., libraries, mmap)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_Shmem_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Shmem – Shared memory used by processes and tmpfs",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_ShmemHugePages_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "ShmemHugePages – Shared memory (shmem/tmpfs) allocated with HugePages",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_memory_ShmemPmdMapped_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "PMD Mapped – Shmem/tmpfs backed by Transparent HugePages (PMD)",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-136",
+          "title": "Memory LRU Active / Inactive (%)",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "Proportion of memory pages in the kernel's active and inactive LRU lists relative to total RAM. Active pages have been recently used, while inactive pages are less recently accessed but still resident in memory",
+          "description_ru": "Доля active/inactive страниц LRU от всей RAM.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(node_memory_Inactive_bytes{instance=\"$node\",job=\"$job\"}) / (node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "Inactive – Less recently used memory, more likely to be reclaimed",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "(node_memory_Active_bytes{instance=\"$node\",job=\"$job\"}) / (node_memory_MemTotal_bytes{instance=\"$node\",job=\"$job\"})",
+              "legend": "Active – Recently used memory, retained unless under pressure",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-191",
+          "title": "Memory LRU Active / Inactive Detail",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Breakdown of memory pages in the kernel's active and inactive LRU lists, separated by anonymous (heap, tmpfs) and file-backed (caches, mmap) pages.",
+          "description_ru": "Детализация LRU: active/inactive отдельно для file-backed и anon-страниц.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_Inactive_file_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Inactive_file - File-backed memory on inactive LRU list",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_Inactive_anon_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Inactive_anon – Anonymous memory on inactive LRU (incl. tmpfs & swap cache)",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_Active_file_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Active_file - File-backed memory on active LRU list",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_memory_Active_anon_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Active_anon – Anonymous memory on active LRU (incl. tmpfs & swap cache)",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-160",
+          "title": "Memory Kernel / CPU / IO",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Tracks kernel memory used for CPU-local structures, per-thread stacks, and bounce buffers used for I/O on DMA-limited devices. These areas are typically small but critical for low-level operations",
+          "description_ru": "Память ядра: KernelStack, PerCPU, Bounce-буферы.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_KernelStack_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "KernelStack – Kernel stack memory (per-thread, non-reclaimable)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_Percpu_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "PerCPU – Dynamically allocated per-CPU memory (used by kernel modules)",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_Bounce_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Bounce Memory – I/O buffer for DMA-limited devices",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-70",
+          "title": "Memory Vmalloc",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Usage of the kernel's vmalloc area, which provides virtual memory allocations for kernel modules and drivers. Includes total, used, and largest free block sizes",
+          "description_ru": "Vmalloc: всего/использовано/крупнейший свободный блок.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_VmallocChunk_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Vmalloc Free Chunk – Largest available block in vmalloc area",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_VmallocTotal_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Vmalloc Total – Total size of the vmalloc memory area",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_VmallocUsed_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Vmalloc Used – Portion of vmalloc area currently in use",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-129",
+          "title": "Memory Anonymous",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Memory used by anonymous pages (not backed by files), including standard and huge page allocations. Includes heap, stack, and memory-mapped anonymous regions",
+          "description_ru": "Анонимная память: AnonPages и AnonHugePages.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_AnonHugePages_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "AnonHugePages – Anonymous memory using HugePages",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_AnonPages_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "AnonPages – Anonymous memory (non-file-backed)",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-137",
+          "title": "Memory Unevictable and MLocked",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Memory that is locked in RAM and cannot be swapped out. Includes both kernel-unevictable memory and user-level memory locked with mlock()",
+          "description_ru": "Невыгружаемая память: Unevictable и Mlocked.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_Unevictable_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Unevictable – Kernel-pinned memory (not swappable)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_Mlocked_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Mlocked – Application-locked memory via mlock()",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-128",
+          "title": "Memory DirectMap",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "How much memory is directly mapped in the kernel using different page sizes (4K, 2M, 1G). Helps monitor large page utilization in the direct map region",
+          "description_ru": "DirectMap: сколько памяти отображено страницами 4K/2M/1G.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_memory_DirectMap1G_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "DirectMap 1G – Memory mapped with 1GB pages",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_DirectMap2M_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "DirectMap 2M – Memory mapped with 2MB pages",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_DirectMap4k_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "DirectMap 4K – Memory mapped with 4KB pages",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-140",
+          "title": "Memory HugePages",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Displays HugePages memory usage in bytes, including allocated, free, reserved, and surplus memory. All values are calculated based on the number of huge pages multiplied by their configured size",
+          "description_ru": "HugePages: used/reserved/surplus/total в байтах.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(node_memory_HugePages_Total{instance=\"$node\",job=\"$job\"} - node_memory_HugePages_Free{instance=\"$node\",job=\"$job\"}) * node_memory_Hugepagesize_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "HugePages Used – Currently allocated",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_memory_HugePages_Rsvd{instance=\"$node\",job=\"$job\"} * node_memory_Hugepagesize_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "HugePages Reserved – Promised but unused",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_memory_HugePages_Surp{instance=\"$node\",job=\"$job\"} * node_memory_Hugepagesize_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "HugePages Surplus – Dynamic pool extension",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_memory_HugePages_Total{instance=\"$node\",job=\"$job\"} * node_memory_Hugepagesize_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "HugePages Total – Reserved memory",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "Memory Vmstat",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-176",
+          "title": "Memory Pages In / Out",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate of memory pages being read from or written to disk (page-in and page-out operations). High page-out may indicate memory pressure or swapping activity",
+          "description_ru": "Page in/out: скорость чтения/записи страниц с диска (/proc/vmstat).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_vmstat_pgpgin{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pagesin - Page in ops",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_vmstat_pgpgout{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pagesout - Page out ops",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-22",
+          "title": "Memory Pages Swap In / Out",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate at which memory pages are being swapped in from or out to disk. High swap-out activity may indicate memory pressure",
+          "description_ru": "Swap in/out: скорость подкачки страниц.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_vmstat_pswpin{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pswpin - Pages swapped in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_vmstat_pswpout{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pswpout - Pages swapped out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-175",
+          "title": "Memory Page Faults",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate of memory page faults, split into total, major (disk-backed), and derived minor (non-disk) faults. High major fault rates may indicate memory pressure or insufficient RAM",
+          "description_ru": "Page faults: всего, major (с диска) и minor (без диска) в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_vmstat_pgfault{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pgfault - Page major and minor fault ops",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_vmstat_pgmajfault{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pgmajfault - Major page fault ops",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_vmstat_pgfault{instance=\"$node\",job=\"$job\"}[$__rate_interval]) - rate(node_vmstat_pgmajfault{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Pgminfault - Minor page fault ops",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-307",
+          "title": "OOM Killer",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate of Out-of-Memory (OOM) kill events. A non-zero value indicates the kernel has terminated one or more processes due to memory exhaustion",
+          "description_ru": "OOM-killer: скорость убийств процессов из-за нехватки памяти (норма 0).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_vmstat_oom_kill{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "OOM Kills",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "System Timesync",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-260",
+          "title": "Time Synchronized Drift",
+          "type": "timeseries",
+          "unit": "s",
+          "description": "Tracks the system clock's estimated and maximum error, as well as its offset from the reference clock (e.g., via NTP). Useful for detecting synchronization drift",
+          "description_ru": "Дрейф часов: оценённая и максимальная ошибка, смещение относительно эталона.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_timex_estimated_error_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "Estimated error",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_timex_offset_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "Offset local vs reference",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_timex_maxerror_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "Maximum error",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-291",
+          "title": "Time PLL Adjust",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "NTP phase-locked loop (PLL) time constant used by the kernel to control time adjustments. Lower values mean faster correction but less stability",
+          "description_ru": "PLL time constant: скорость/стабильность подстройки часов.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_timex_loop_time_constant{instance=\"$node\",job=\"$job\"}",
+              "legend": "PLL Time Constant",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-168",
+          "title": "Time Synchronized Status",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Shows whether the system clock is synchronized to a reliable time source, and the current frequency correction ratio applied by the kernel to maintain synchronization",
+          "description_ru": "Статус синхронизации времени (1 = ок) и коэффициент частотной подстройки.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_timex_sync_status{instance=\"$node\",job=\"$job\"}",
+              "legend": "Sync status (1 = ok)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_timex_frequency_adjustment_ratio{instance=\"$node\",job=\"$job\"}",
+              "legend": "Frequency Adjustment",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-333",
+          "title": "PPS Frequency / Stability",
+          "type": "timeseries",
+          "unit": "hertz",
+          "description": "Displays the PPS signal's frequency offset and stability (jitter) in hertz. Useful for monitoring high-precision time sources like GPS or atomic clocks",
+          "description_ru": "PPS: частотное смещение и стабильность (джиттер) в Гц.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_timex_pps_frequency_hertz{instance=\"$node\",job=\"$job\"}",
+              "legend": "PPS Frequency Offset",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_timex_pps_stability_hertz{instance=\"$node\",job=\"$job\"}",
+              "legend": "PPS Frequency Stability",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-334",
+          "title": "PPS Time Accuracy",
+          "type": "timeseries",
+          "unit": "s",
+          "description": "Tracks PPS signal timing jitter and shift compared to system clock",
+          "description_ru": "PPS: джиттер и сдвиг относительно системных часов.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_timex_pps_jitter_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "PPS Jitter",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_timex_pps_shift_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "PPS Shift",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-335",
+          "title": "PPS Sync Events",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate of PPS synchronization diagnostics including calibration events, jitter violations, errors, and frequency stability exceedances",
+          "description_ru": "PPS: события калибровки, ошибок и превышения стабильности в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_timex_pps_calibration_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "PPS Calibrations/sec",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_timex_pps_error_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "PPS Errors/sec",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_timex_pps_stability_exceeded_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "PPS Stability Exceeded/sec",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "rate(node_timex_pps_jitter_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "PPS Jitter Events/sec",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "title": "System Processes",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-62",
+          "title": "Processes Status",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Processes currently in runnable or blocked states. Helps identify CPU contention or I/O wait bottlenecks.",
+          "description_ru": "Процессы: blocked (ждут IO) и running (готовы к CPU).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_procs_blocked{instance=\"$node\",job=\"$job\"}",
+              "legend": "Blocked (I/O Wait)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_procs_running{instance=\"$node\",job=\"$job\"}",
+              "legend": "Runnable (Ready for CPU)",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-315",
+          "title": "Processes Detailed States",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Current number of processes in each state (e.g., running, sleeping, zombie). Requires --collector.processes to be enabled in node_exporter",
+          "description_ru": "Процессы по состояниям (running/sleeping/zombie); нужен collector.processes.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_processes_state{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ state }}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-148",
+          "title": "Processes Forks",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate of new processes being created on the system (forks/sec).",
+          "description_ru": "Форки: скорость создания процессов в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_forks_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Process Forks per second",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-305",
+          "title": "CPU Saturation per Core",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "Shows CPU saturation per core, calculated as the proportion of time spent waiting to run relative to total time demanded (running + waiting).",
+          "description_ru": "Насыщение CPU по ядрам: доля ожидания в очереди от (running+waiting).",
+          "queries": [
+            {
+              "refId": "C",
+              "expr": "((rate(node_schedstat_running_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) + rate(node_schedstat_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])) > bool 0) * (rate(node_schedstat_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) / (rate(node_schedstat_running_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) + rate(node_schedstat_waiting_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])))",
+              "legend": "CPU {{cpu}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-313",
+          "title": "PIDs Number and Limit",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of active PIDs on the system and the configured maximum allowed. Useful for detecting PID exhaustion risk. Requires --collector.processes in node_exporter",
+          "description_ru": "Занятые PID и максимальный лимит.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_processes_pids{instance=\"$node\",job=\"$job\"}",
+              "legend": "Number of PIDs",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_processes_max_processes{instance=\"$node\",job=\"$job\"}",
+              "legend": "PIDs limit",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-314",
+          "title": "Threads Number and Limit",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of active threads on the system and the configured thread limit. Useful for monitoring thread pressure. Requires --collector.processes in node_exporter",
+          "description_ru": "Занятые потоки и максимальный лимит потоков.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_processes_threads{instance=\"$node\",job=\"$job\"}",
+              "legend": "Allocated threads",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_processes_max_threads{instance=\"$node\",job=\"$job\"}",
+              "legend": "Threads limit",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "title": "System Misc",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-8",
+          "title": "Context Switches / Interrupts",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Per-second rate of context switches and hardware interrupts. High values may indicate intense CPU or I/O activity",
+          "description_ru": "Context switches и аппаратные прерывания в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_context_switches_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Context switches",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_intr_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Interrupts",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-7",
+          "title": "System Load",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "System load average over 1, 5, and 15 minutes. Reflects the number of active or waiting processes. Values above CPU core count may indicate overload",
+          "description_ru": "Load average 1/5/15 минут и число ядер для сравнения.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_load1{instance=\"$node\",job=\"$job\"}",
+              "legend": "Load 1m",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_load5{instance=\"$node\",job=\"$job\"}",
+              "legend": "Load 5m",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_load15{instance=\"$node\",job=\"$job\"}",
+              "legend": "Load 15m",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "count(count(node_cpu_seconds_total{instance=\"$node\",job=\"$job\"}) by (cpu))",
+              "legend": "CPU Core Count",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-321",
+          "title": "CPU Frequency Scaling",
+          "type": "timeseries",
+          "unit": "hertz",
+          "description": "Real-time CPU frequency scaling per core, including average minimum and maximum allowed scaling frequencies",
+          "description_ru": "Частоты CPU по ядрам и разрешённые min/max.",
+          "queries": [
+            {
+              "refId": "B",
+              "expr": "node_cpu_scaling_frequency_hertz{instance=\"$node\",job=\"$job\"}",
+              "legend": "CPU {{ cpu }}",
+              "instant": false
+            },
+            {
+              "refId": "A",
+              "expr": "avg(node_cpu_scaling_frequency_max_hertz{instance=\"$node\",job=\"$job\"})",
+              "legend": "Max",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "avg(node_cpu_scaling_frequency_min_hertz{instance=\"$node\",job=\"$job\"})",
+              "legend": "Min",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-306",
+          "title": "CPU Schedule Timeslices",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Rate of scheduling timeslices executed per CPU. Reflects how frequently the scheduler switches tasks on each core",
+          "description_ru": "Таймслайсы планировщика в секунду по ядрам.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_schedstat_timeslices_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU {{ cpu }}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-259",
+          "title": "IRQ Detail",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Breaks down hardware interrupts by type and device. Useful for diagnosing IRQ load on network, disk, or CPU interfaces. Requires --collector.interrupts to be enabled in node_exporter",
+          "description_ru": "Детализация IRQ по типу и устройству; нужен collector.interrupts.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_interrupts_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{ type }} - {{ info }}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-151",
+          "title": "Entropy",
+          "type": "timeseries",
+          "unit": "decbits",
+          "description": "Number of bits of entropy currently available to the system's random number generators (e.g., /dev/random). Low values may indicate that random number generation could block or degrade performance of cryptographic operations",
+          "description_ru": "Entropy: доступные биты и размер пула.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_entropy_available_bits{instance=\"$node\",job=\"$job\"}",
+              "legend": "Entropy available",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_entropy_pool_size_bits{instance=\"$node\",job=\"$job\"}",
+              "legend": "Entropy pool max",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "title": "Hardware Misc",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-158",
+          "title": "Hardware Temperature Monitor",
+          "type": "timeseries",
+          "unit": "celsius",
+          "description": "Monitors hardware sensor temperatures and critical thresholds as exposed by Linux hwmon. Includes CPU, GPU, and motherboard sensors where available",
+          "description_ru": "Температуры сенсоров hwmon и критические пороги.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_hwmon_temp_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ chip_name }} {{ sensor }}",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_hwmon_temp_crit_celsius{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ chip_name }} {{ sensor }} Critical",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-300",
+          "title": "Cooling Device Utilization",
+          "type": "timeseries",
+          "unit": "percent",
+          "description": "Shows how hard each cooling device (fan/throttle) is working relative to its maximum capacity",
+          "description_ru": "Загрузка кулеров (fan/throttle) относительно максимума, %.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(node_cooling_device_max_state{instance=\"$node\",job=\"$job\"} > bool 0) * (100 * node_cooling_device_cur_state{instance=\"$node\",job=\"$job\"} / node_cooling_device_max_state{instance=\"$node\",job=\"$job\"})",
+              "legend": "{{name}} - {{type}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-302",
+          "title": "Power Supply",
+          "type": "timeseries",
+          "unit": "bool_yes_no",
+          "description": "Shows the online status of power supplies (e.g., AC, battery). A value of 1-Yes indicates the power supply is active/online",
+          "description_ru": "Онлайн-статус блоков питания (1 = активен).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_power_supply_online{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ power_supply }} online",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-325",
+          "title": "Hardware Fan Speed",
+          "type": "timeseries",
+          "unit": "rotrpm",
+          "description": "Displays the current fan speeds (RPM) from hardware sensors via the hwmon interface",
+          "description_ru": "Обороты вентиляторов (RPM) из hwmon.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_hwmon_fan_rpm{instance=\"$node\",job=\"$job\"} * on(chip) group_left(chip_name) node_hwmon_chip_names{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ chip_name }} {{ sensor }}",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "Systemd",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-298",
+          "title": "Systemd Units State",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Current number of systemd units in each operational state, such as active, failed, inactive, or transitioning",
+          "description_ru": "Число systemd-юнитов по состояниям (active/failed/…).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_systemd_units{instance=\"$node\",job=\"$job\",state=\"activating\"}",
+              "legend": "Activating",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_systemd_units{instance=\"$node\",job=\"$job\",state=\"active\"}",
+              "legend": "Active",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_systemd_units{instance=\"$node\",job=\"$job\",state=\"deactivating\"}",
+              "legend": "Deactivating",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_systemd_units{instance=\"$node\",job=\"$job\",state=\"failed\"}",
+              "legend": "Failed",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "node_systemd_units{instance=\"$node\",job=\"$job\",state=\"inactive\"}",
+              "legend": "Inactive",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-331",
+          "title": "Systemd Sockets Current",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Current number of active connections per systemd socket, as reported by the Node Exporter systemd collector",
+          "description_ru": "Текущие соединения по systemd-сокетам.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_systemd_socket_current_connections{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ name }}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-297",
+          "title": "Systemd Sockets Accepted",
+          "type": "timeseries",
+          "unit": "eps",
+          "description": "Rate of accepted connections per second for each systemd socket",
+          "description_ru": "Принятые соединения по systemd-сокетам в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_systemd_socket_accepted_connections_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{ name }}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-332",
+          "title": "Systemd Sockets Refused",
+          "type": "timeseries",
+          "unit": "eps",
+          "description": "Rate of systemd socket connection refusals per second, typically due to service unavailability or backlog overflow",
+          "description_ru": "Отказы соединений по systemd-сокетам в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_systemd_socket_refused_connections_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{ name }}",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Storage Disk",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-9",
+          "title": "Disk Read/Write IOps",
+          "type": "timeseries",
+          "unit": "iops",
+          "description": "Number of I/O operations completed per second for the device (after merges), including both reads and writes",
+          "description_ru": "IOPS диска по устройствам (read/write после merge).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_reads_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Read",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_writes_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Write",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-33",
+          "title": "Disk Read/Write Data",
+          "type": "timeseries",
+          "unit": "Bps",
+          "description": "Number of bytes read from or written to the device per second",
+          "description_ru": "Байты чтения/записи с диска в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_read_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Read",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_written_bytes_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Write",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-37",
+          "title": "Disk Average Wait Time",
+          "type": "timeseries",
+          "unit": "s",
+          "description": "Average time for requests issued to the device to be served. This includes the time spent by the requests in queue and the time spent servicing them.",
+          "description_ru": "Среднее время обслуживания запроса диском (очередь + сервис), с.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(rate(node_disk_reads_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) > bool 0) * (rate(node_disk_read_time_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) / rate(node_disk_reads_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]))",
+              "legend": "{{device}} - Read",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "(rate(node_disk_writes_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) > bool 0) * (rate(node_disk_write_time_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]) / rate(node_disk_writes_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval]))",
+              "legend": "{{device}} - Write",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-35",
+          "title": "Average Queue Size",
+          "type": "timeseries",
+          "unit": "none",
+          "description": "Average queue length of the requests that were issued to the device",
+          "description_ru": "Средняя длина очереди запросов к диску.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_io_time_weighted_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-133",
+          "title": "Disk R/W Merged",
+          "type": "timeseries",
+          "unit": "iops",
+          "description": "Number of read and write requests merged per second that were queued to the device",
+          "description_ru": "Слитые (merged) запросы чтения/записи в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_reads_merged_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Read",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_writes_merged_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Write",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-36",
+          "title": "Time Spent Doing I/Os",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "Percentage of time the disk spent actively processing I/O operations, including general I/O, discards (TRIM), and write cache flushes",
+          "description_ru": "Время, которое диск тратил на IO: general, discard/TRIM, flush кеша.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_io_time_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - General IO",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_discard_time_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Discard/TRIM",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_disk_flush_requests_time_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Flush (write cache)",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-301",
+          "title": "Disk Ops Discards / Flush",
+          "type": "timeseries",
+          "unit": "ops",
+          "description": "Per-second rate of discard (TRIM) and flush (write cache) operations. Useful for monitoring low-level disk activity on SSDs and advanced storage",
+          "description_ru": "Операции TRIM и flush в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_discards_completed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Discards completed",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_disk_discards_merged_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Discards merged",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_disk_flush_requests_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Flush",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-326",
+          "title": "Disk Sectors Discarded Successfully",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Shows how many disk sectors are discarded (TRIMed) per second. Useful for monitoring SSD behavior and storage efficiency",
+          "description_ru": "Секторы, успешно сброшенные (TRIM) в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_disk_discarded_sectors_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-34",
+          "title": "Instantaneous Queue Size",
+          "type": "timeseries",
+          "unit": "none",
+          "description": "Number of in-progress I/O requests at the time of sampling (active requests in the disk queue)",
+          "description_ru": "Мгновенное число запросов в очереди диска.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_disk_io_now{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{device}}",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "title": "Storage Filesystem",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-28",
+          "title": "File Descriptor",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of file descriptors currently allocated system-wide versus the system limit. Important for detecting descriptor exhaustion risks",
+          "description_ru": "File descriptors: занятые против максимального лимита.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filefd_maximum{instance=\"$node\",job=\"$job\"}",
+              "legend": "Max open files",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_filefd_allocated{instance=\"$node\",job=\"$job\"}",
+              "legend": "Open files",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-41",
+          "title": "File Nodes Free",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of free file nodes (inodes) available per mounted filesystem. A low count may prevent file creation even if disk space is available",
+          "description_ru": "Свободные inodes по ФС (мало — файлы не создать даже при свободном месте).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filesystem_files_free{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+              "legend": "{{mountpoint}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-44",
+          "title": "Filesystem in ReadOnly / Error",
+          "type": "timeseries",
+          "unit": "bool_yes_no",
+          "description": "Indicates filesystems mounted in read-only mode or reporting device-level I/O errors.",
+          "description_ru": "ФС в read-only и ошибки устройства (1 = проблема).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filesystem_readonly{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+              "legend": "{{mountpoint}} - ReadOnly",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_filesystem_device_error{instance=\"$node\",job=\"$job\",device!~'rootfs',fstype!~'tmpfs'}",
+              "legend": "{{mountpoint}} - Device error",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-219",
+          "title": "File Nodes Size",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of file nodes (inodes) available per mounted filesystem. Reflects maximum file capacity regardless of disk size",
+          "description_ru": "Всего inodes по ФС.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_filesystem_files{instance=\"$node\",job=\"$job\",device!~'rootfs'}",
+              "legend": "{{mountpoint}}",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "title": "Network Traffic",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-60",
+          "title": "Network Traffic by Packets",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Number of network packets received and transmitted per second, by interface.",
+          "description_ru": "Пакеты rx/tx в секунду по интерфейсам.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_packets_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_packets_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-142",
+          "title": "Network Traffic Errors",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of packet-level errors for each network interface. Receive errors may indicate physical or driver issues; transmit errors may reflect collisions or hardware faults",
+          "description_ru": "Ошибки пакетов rx/tx в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_errs_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_errs_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-143",
+          "title": "Network Traffic Drop",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of dropped packets per network interface. Receive drops can indicate buffer overflow or driver issues; transmit drops may result from outbound congestion or queuing limits",
+          "description_ru": "Дропы пакетов rx/tx в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_drop_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_drop_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-141",
+          "title": "Network Traffic Compressed",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of compressed network packets received and transmitted per interface. These are common in low-bandwidth or special interfaces like PPP or SLIP",
+          "description_ru": "Сжатые пакеты rx/tx (PPP/SLIP и подобные).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_compressed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_compressed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-146",
+          "title": "Network Traffic Multicast",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of incoming multicast packets received per network interface. Multicast is used by protocols such as mDNS, SSDP, and some streaming or cluster services",
+          "description_ru": "Входящий multicast в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_multicast_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-327",
+          "title": "Network Traffic NoHandler",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of received packets that could not be processed due to missing protocol or handler in the kernel. May indicate unsupported traffic or misconfiguration",
+          "description_ru": "Пакеты без обработчика протокола в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_nohandler_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-145",
+          "title": "Network Traffic Frame",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of frame errors on received packets, typically caused by physical layer issues such as bad cables, duplex mismatches, or hardware problems",
+          "description_ru": "Ошибки кадров (frame) на приёме.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_frame_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-144",
+          "title": "Network Traffic Fifo",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Tracks FIFO buffer overrun errors on network interfaces. These occur when incoming or outgoing packets are dropped due to queue or buffer overflows, often indicating congestion or hardware limits",
+          "description_ru": "Переполнения FIFO-буферов rx/tx.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_receive_fifo_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_network_transmit_fifo_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-232",
+          "title": "Network Traffic Collision",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of packet collisions detected during transmission. Mostly relevant on half-duplex or legacy Ethernet networks",
+          "description_ru": "Коллизии при передаче (half-duplex/legacy).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_transmit_colls_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-231",
+          "title": "Network Traffic Carrier Errors",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of carrier errors during transmission. These typically indicate physical layer issues like faulty cabling or duplex mismatches",
+          "description_ru": "Carrier-ошибки передачи (кабель/duplex).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_network_transmit_carrier_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "{{device}} - Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-230",
+          "title": "ARP Entries",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of ARP entries per interface. Useful for detecting excessive ARP traffic or table growth due to scanning or misconfiguration",
+          "description_ru": "Число ARP-записей по интерфейсам.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_arp_entries{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ device }} ARP Table",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-61",
+          "title": "NF Conntrack",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Current and maximum connection tracking entries used by Netfilter (nf_conntrack). High usage approaching the limit may cause packet drops or connection issues",
+          "description_ru": "NF conntrack: занятые записи и лимит.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_nf_conntrack_entries{instance=\"$node\",job=\"$job\"}",
+              "legend": "NF conntrack entries",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_nf_conntrack_entries_limit{instance=\"$node\",job=\"$job\"}",
+              "legend": "NF conntrack limit",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-309",
+          "title": "Network Operational Status",
+          "type": "timeseries",
+          "unit": "bool_yes_no",
+          "description": "Operational and physical link status of each network interface. Values are Yes for 'up' or link present, and No for 'down' or no carrier.",
+          "description_ru": "Статус линка: up/down (carrier) по интерфейсам.",
+          "queries": [
+            {
+              "refId": "B",
+              "expr": "node_network_carrier{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{device}} - Physical link",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-280",
+          "title": "Speed",
+          "type": "bargauge",
+          "unit": "bps",
+          "description": "Maximum speed of each network interface as reported by the operating system. This is a static hardware capability, not current throughput",
+          "description_ru": "Максимальная скорость интерфейса в бит/с (паспортная, не текущая).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_network_speed_bytes{instance=\"$node\",job=\"$job\"} * 8",
+              "legend": "{{ device }}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-288",
+          "title": "MTU",
+          "type": "bargauge",
+          "unit": "none",
+          "description": "MTU (Maximum Transmission Unit) in bytes for each network interface. Affects packet size and transmission efficiency",
+          "description_ru": "MTU интерфейсов.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_network_mtu_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{ device }}",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "title": "Network Sockstat",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-63",
+          "title": "Sockstat TCP",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Tracks TCP socket usage and memory per node",
+          "description_ru": "TCP-сокеты: allocated, in-use, orphan, TIME_WAIT.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_sockstat_TCP_alloc{instance=\"$node\",job=\"$job\"}",
+              "legend": "Allocated Sockets",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_sockstat_TCP_inuse{instance=\"$node\",job=\"$job\"}",
+              "legend": "In-Use Sockets",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_sockstat_TCP_orphan{instance=\"$node\",job=\"$job\"}",
+              "legend": "Orphaned Sockets",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_sockstat_TCP_tw{instance=\"$node\",job=\"$job\"}",
+              "legend": "TIME_WAIT Sockets",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-124",
+          "title": "Sockstat UDP",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of UDP and UDPLite sockets currently in use",
+          "description_ru": "UDP и UDPLite сокеты in-use.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_sockstat_UDPLITE_inuse{instance=\"$node\",job=\"$job\"}",
+              "legend": "UDPLite - In-Use Sockets",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_sockstat_UDP_inuse{instance=\"$node\",job=\"$job\"}",
+              "legend": "UDP - In-Use Sockets",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-126",
+          "title": "Sockstat Used",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Total number of sockets currently in use across all protocols (TCP, UDP, UNIX, etc.), as reported by /proc/net/sockstat",
+          "description_ru": "Всего используемых сокетов всех протоколов.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_sockstat_sockets_used{instance=\"$node\",job=\"$job\"}",
+              "legend": "Total sockets",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-125",
+          "title": "Sockstat FRAG / RAW",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of FRAG and RAW sockets currently in use. RAW sockets are used for custom protocols or tools like ping; FRAG sockets are used internally for IP packet defragmentation",
+          "description_ru": "FRAG и RAW сокеты in-use.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_sockstat_FRAG_inuse{instance=\"$node\",job=\"$job\"}",
+              "legend": "FRAG - In-Use Sockets",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_sockstat_RAW_inuse{instance=\"$node\",job=\"$job\"}",
+              "legend": "RAW - In-Use Sockets",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-220",
+          "title": "Sockstat Memory Size",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Kernel memory used by TCP, UDP, and IP fragmentation buffers",
+          "description_ru": "Память ядра под TCP/UDP/фрагментацию.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_sockstat_TCP_mem_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "TCP",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_sockstat_UDP_mem_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "UDP",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_sockstat_FRAG_memory{instance=\"$node\",job=\"$job\"}",
+              "legend": "Fragmentation",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-339",
+          "title": "Sockstat Average Socket Memory",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Average memory used per socket (TCP/UDP). Helps tune net.ipv4.tcp_rmem / tcp_wmem",
+          "description_ru": "Средняя память на один TCP/UDP сокет (для тюнинга буферов).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "(node_sockstat_TCP_inuse{instance=\"$node\",job=\"$job\"} > bool 0) * (node_sockstat_TCP_mem_bytes{instance=\"$node\",job=\"$job\"} / node_sockstat_TCP_inuse{instance=\"$node\",job=\"$job\"})",
+              "legend": "TCP",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "(node_sockstat_UDP_inuse{instance=\"$node\",job=\"$job\"} > bool 0) * (node_sockstat_UDP_mem_bytes{instance=\"$node\",job=\"$job\"} / node_sockstat_UDP_inuse{instance=\"$node\",job=\"$job\"})",
+              "legend": "UDP",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-336",
+          "title": "TCP/UDP Kernel Buffer Memory Pages",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "TCP/UDP socket memory usage in kernel (in pages)",
+          "description_ru": "Память TCP/UDP сокетов в страницах.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_sockstat_TCP_mem{instance=\"$node\",job=\"$job\"}",
+              "legend": "TCP",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_sockstat_UDP_mem{instance=\"$node\",job=\"$job\"}",
+              "legend": "UDP",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-290",
+          "title": "Softnet Packets",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Packets processed and dropped by the softnet network stack per CPU. Drops may indicate CPU saturation or network driver limitations",
+          "description_ru": "Softnet: обработано и дропнуто пакетов по CPU.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_softnet_processed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU {{cpu}} - Processed",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_softnet_dropped_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU {{cpu}} - Dropped",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-310",
+          "title": "Softnet Out of Quota",
+          "type": "timeseries",
+          "unit": "eps",
+          "description": "How often the kernel was unable to process all packets in the softnet queue before time ran out. Frequent squeezes may indicate CPU contention or driver inefficiency",
+          "description_ru": "Softnet: сколько раз не успели разобрать очередь (times squeezed).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_softnet_times_squeezed_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU {{cpu}} - Times Squeezed",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-330",
+          "title": "Softnet RPS",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Tracks the number of packets processed or dropped by Receive Packet Steering (RPS), a mechanism to distribute packet processing across CPUs",
+          "description_ru": "RPS: пакеты, обработанные/дропнутые по CPU.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_softnet_received_rps_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU {{cpu}} - Processed",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_softnet_flow_limit_count_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "CPU {{cpu}} - Dropped",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "title": "Network Netstat",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-221",
+          "title": "Netstat IP In / Out Octets",
+          "type": "timeseries",
+          "unit": "Bps",
+          "description": "Rate of octets sent and received at the IP layer, as reported by /proc/net/netstat",
+          "description_ru": "IP-октеты rx/tx в секунду (/proc/net/netstat).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_IpExt_InOctets{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "IP Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_IpExt_OutOctets{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "IP Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-299",
+          "title": "TCP In / Out",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of TCP segments sent and received per second, including data and control segments",
+          "description_ru": "TCP-сегменты rx/tx в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_Tcp_InSegs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "TCP Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_Tcp_OutSegs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "TCP Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-55",
+          "title": "UDP In / Out",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of UDP datagrams sent and received per second, based on /proc/net/netstat",
+          "description_ru": "UDP-датаграммы rx/tx в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_Udp_InDatagrams{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDP Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_Udp_OutDatagrams{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDP Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-115",
+          "title": "ICMP In / Out",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Number of ICMP messages sent and received per second, including error and control messages",
+          "description_ru": "ICMP-сообщения rx/tx в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_Icmp_InMsgs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "ICMP Rx in",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_Icmp_OutMsgs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "ICMP Tx out",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-104",
+          "title": "TCP Errors",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Tracks various TCP error and congestion-related events, including retransmissions, timeouts, dropped connections, and buffer issues",
+          "description_ru": "TCP-ошибки: переполнения listen, дропы, ретрансмиты, RST, таймауты.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_TcpExt_ListenOverflows{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Listen Overflows",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_TcpExt_ListenDrops{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Listen Drops",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_netstat_TcpExt_TCPSynRetrans{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "SYN Retransmits",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "rate(node_netstat_Tcp_RetransSegs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Segment Retransmits",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "rate(node_netstat_Tcp_InErrs{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Receive Errors",
+              "instant": false
+            },
+            {
+              "refId": "F",
+              "expr": "rate(node_netstat_Tcp_OutRsts{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "RST Sent",
+              "instant": false
+            },
+            {
+              "refId": "G",
+              "expr": "rate(node_netstat_TcpExt_TCPRcvQDrop{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Receive Queue Drops",
+              "instant": false
+            },
+            {
+              "refId": "H",
+              "expr": "rate(node_netstat_TcpExt_TCPOFOQueue{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Out-of-order Queued",
+              "instant": false
+            },
+            {
+              "refId": "I",
+              "expr": "rate(node_netstat_TcpExt_TCPTimeouts{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "TCP Timeouts",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-109",
+          "title": "UDP Errors",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of UDP and UDPLite datagram delivery errors, including missing listeners, buffer overflows, and protocol-specific issues",
+          "description_ru": "UDP-ошибки: нет слушателя, переполнение буферов rx/tx.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_Udp_InErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDP Rx in Errors",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_Udp_NoPorts{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDP No Listener",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_netstat_UdpLite_InErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDPLite Rx in Errors",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "rate(node_netstat_Udp_RcvbufErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDP Rx in Buffer Errors",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "rate(node_netstat_Udp_SndbufErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "UDP Tx out Buffer Errors",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-50",
+          "title": "ICMP Errors",
+          "type": "timeseries",
+          "unit": "pps",
+          "description": "Rate of incoming ICMP messages that contained protocol-specific errors, such as bad checksums or invalid lengths",
+          "description_ru": "Входящие ICMP-ошибки в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_Icmp_InErrors{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "ICMP Rx In",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-91",
+          "title": "TCP SynCookie",
+          "type": "timeseries",
+          "unit": "eps",
+          "description": "Rate of TCP SYN cookies sent, validated, and failed. These are used to protect against SYN flood attacks and manage TCP handshake resources under load",
+          "description_ru": "SYN cookies: отправлено/проверено/провалено (защита от SYN-flood).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_TcpExt_SyncookiesFailed{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "SYN Cookies Failed",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_TcpExt_SyncookiesRecv{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "SYN Cookies Validated",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "rate(node_netstat_TcpExt_SyncookiesSent{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "SYN Cookies Sent",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-85",
+          "title": "TCP Connections",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of currently established TCP connections and the system's max supported limit. On Linux, MaxConn may return -1 to indicate a dynamic/unlimited configuration",
+          "description_ru": "Текущие TCP-соединения и максимальный лимит.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_netstat_Tcp_CurrEstab{instance=\"$node\",job=\"$job\"}",
+              "legend": "Current Connections",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_netstat_Tcp_MaxConn{instance=\"$node\",job=\"$job\"}",
+              "legend": "Max Connections",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-337",
+          "title": "UDP Queue",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of UDP packets currently queued in the receive (RX) and transmit (TX) buffers. A growing queue may indicate a bottleneck",
+          "description_ru": "Очереди UDP rx/tx.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_udp_queues{instance=\"$node\",job=\"$job\",ip=\"v4\",queue=\"rx\"}",
+              "legend": "UDP Rx in Queue",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_udp_queues{instance=\"$node\",job=\"$job\",ip=\"v4\",queue=\"tx\"}",
+              "legend": "UDP Tx out Queue",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-82",
+          "title": "TCP Direct Transition",
+          "type": "timeseries",
+          "unit": "eps",
+          "description": "Rate of TCP connection initiations per second. 'Active' opens are initiated by this host. 'Passive' opens are accepted from incoming connections",
+          "description_ru": "Открытия TCP: активные (исходящие) и пассивные (входящие) в секунду.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(node_netstat_Tcp_ActiveOpens{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Active Opens",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "rate(node_netstat_Tcp_PassiveOpens{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Passive Opens",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-320",
+          "title": "TCP Stat Persistent",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of TCP sockets in key connection states. Requires the --collector.tcpstat flag on node_exporter",
+          "description_ru": "TCP-сокеты в устойчивых состояниях: established, fin_wait2, listen, time_wait, close_wait.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_tcp_connection_states{state=\"established\",instance=\"$node\",job=\"$job\"}",
+              "legend": "Established",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_tcp_connection_states{state=\"fin_wait2\",instance=\"$node\",job=\"$job\"}",
+              "legend": "FIN_WAIT2",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_tcp_connection_states{state=\"listen\",instance=\"$node\",job=\"$job\"}",
+              "legend": "Listen",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_tcp_connection_states{state=\"time_wait\",instance=\"$node\",job=\"$job\"}",
+              "legend": "TIME_WAIT",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "node_tcp_connection_states{state=\"close_wait\", instance=\"$node\", job=\"$job\"}",
+              "legend": "CLOSE_WAIT",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-341",
+          "title": "TCP Stat Transient",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Transient TCP connection states. These are typically short-lived during connection establishment and teardown",
+          "description_ru": "TCP-сокеты в переходных состояниях: syn_sent, syn_recv, fin_wait1, close, last_ack, closing.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_tcp_connection_states{state=\"syn_sent\",instance=\"$node\",job=\"$job\"}",
+              "legend": "SYN_SENT",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_tcp_connection_states{state=\"syn_recv\",instance=\"$node\",job=\"$job\"}",
+              "legend": "SYN_RECV",
+              "instant": false
+            },
+            {
+              "refId": "C",
+              "expr": "node_tcp_connection_states{state=\"fin_wait1\",instance=\"$node\",job=\"$job\"}",
+              "legend": "FIN_WAIT1",
+              "instant": false
+            },
+            {
+              "refId": "D",
+              "expr": "node_tcp_connection_states{state=\"close\",instance=\"$node\",job=\"$job\"}",
+              "legend": "CLOSE",
+              "instant": false
+            },
+            {
+              "refId": "E",
+              "expr": "node_tcp_connection_states{state=\"last_ack\",instance=\"$node\",job=\"$job\"}",
+              "legend": "LAST_ACK",
+              "instant": false
+            },
+            {
+              "refId": "F",
+              "expr": "node_tcp_connection_states{state=\"closing\",instance=\"$node\",job=\"$job\"}",
+              "legend": "CLOSING",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-340",
+          "title": "TCP Socket Queue",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "TCP socket queue sizes. High rx_queued_bytes indicates application not reading fast enough. High tx_queued_bytes indicates network congestion or slow receiver",
+          "description_ru": "Очереди TCP-сокета: rx_queued (приложение не читает) и tx_queued (не отправляется).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_tcp_connection_states{state=\"rx_queued_bytes\",instance=\"$node\",job=\"$job\"}",
+              "legend": "RX Queued (waiting to be read)",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "node_tcp_connection_states{state=\"tx_queued_bytes\",instance=\"$node\",job=\"$job\"}",
+              "legend": "TX Queued (waiting to be sent)",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "title": "Node Exporter",
+      "collapse": true,
+      "panels": [
+        {
+          "id": "panel-40",
+          "title": "Node Exporter Scrape Time",
+          "type": "timeseries",
+          "unit": "s",
+          "description": "Duration of each individual collector executed during a Node Exporter scrape. Useful for identifying slow or failing collectors",
+          "description_ru": "Время скрейпа по каждому коллектору node_exporter.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_scrape_collector_duration_seconds{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{collector}}",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-308",
+          "title": "Exporter Process CPU Usage",
+          "type": "timeseries",
+          "unit": "percentunit",
+          "description": "Rate of CPU time used by the process exposing this metric (user + system mode)",
+          "description_ru": "CPU, потребляемый процессом node_exporter (user+system).",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "rate(process_cpu_seconds_total{instance=\"$node\",job=\"$job\"}[$__rate_interval])",
+              "legend": "Process CPU Usage",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-149",
+          "title": "Exporter Processes Memory",
+          "type": "timeseries",
+          "unit": "bytes",
+          "description": "Tracks the memory usage of the process exposing this metric (e.g., node_exporter), including current virtual memory and maximum virtual memory limit",
+          "description_ru": "Память процесса экспортёра: virtual и лимит.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "process_virtual_memory_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Virtual Memory",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "process_virtual_memory_max_bytes{instance=\"$node\",job=\"$job\"}",
+              "legend": "Virtual Memory Limit",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-64",
+          "title": "Exporter File Descriptor Usage",
+          "type": "timeseries",
+          "unit": "short",
+          "description": "Number of file descriptors used by the exporter process versus its configured limit",
+          "description_ru": "File descriptors процесса экспортёра: занятые и лимит.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "process_max_fds{instance=\"$node\",job=\"$job\"}",
+              "legend": "Maximum open file descriptors",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "process_open_fds{instance=\"$node\",job=\"$job\"}",
+              "legend": "Open file descriptors",
+              "instant": false
+            }
+          ]
+        },
+        {
+          "id": "panel-157",
+          "title": "Node Exporter Scrape",
+          "type": "bargauge",
+          "unit": "bool",
+          "description": "Shows whether each Node Exporter collector scraped successfully (1 = success, 0 = failure), and whether the textfile collector returned an error.",
+          "description_ru": "Успешность коллекторов node_exporter (1 = ок) и textfile-ошибка.",
+          "queries": [
+            {
+              "refId": "A",
+              "expr": "node_scrape_collector_success{instance=\"$node\",job=\"$job\"}",
+              "legend": "{{collector}}",
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "expr": "1 - node_textfile_scrape_error{instance=\"$node\",job=\"$job\"}",
+              "legend": "textfile",
+              "instant": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
