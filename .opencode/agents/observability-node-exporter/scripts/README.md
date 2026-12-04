@@ -4,7 +4,7 @@
 текстовых отчётов (сводка + значения по шагам). Работают только с Prometheus
 через `gcx`.
 
-Каталог панелей: [`docs/observability/node-exporter-full-catalog.md`](../../../../docs/observability/node-exporter-full-catalog.md).
+Каталог панелей: `panels.json` (машинный, рядом со скриптами).
 
 ## Структура
 
@@ -136,7 +136,7 @@ S='{job="node",instance="node-exporter:9100"}'
 ## Генерация
 
 Скрипты строк 2–16 сгенерированы из
-`docs/observability/node-exporter-full-panels.json`:
+`panels.json`:
 
 ```bash
 python3 .opencode/agents/observability-node-exporter/scripts/_generate.py

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Генератор скриптов панелей дашборда Node Exporter Full.
 
-Читает docs/observability/node-exporter-full-panels.json и раскладывает
+Читает panels.json (рядом) и раскладывает
 .opencode/agents/observability-node-exporter/scripts/<row>/<panel>.sh + README.md по строке.
 
 Запуск:
@@ -17,10 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 OUT = HERE.parent
-ROOT = HERE
-while ROOT != ROOT.parent and not (ROOT / "docs" / "observability").is_dir():
-    ROOT = ROOT.parent
-CATALOG = ROOT / "docs" / "observability" / "node-exporter-full-panels.json"
+CATALOG = OUT / "panels.json"
 
 ROW_SLUG = {
     1: "quick",
