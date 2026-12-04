@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # CPU / Memory / Net / Disk
 
 Строка 3 дашборда Node Exporter Full (`rYdddlPWk`).

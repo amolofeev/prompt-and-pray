@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # [AI] observability-node-exporter — агент метрик Node Exporter
 
 Директория агента. Определение — `agent.md` (ID

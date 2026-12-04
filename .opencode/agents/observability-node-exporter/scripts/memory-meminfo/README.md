@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Memory Meminfo
 
 Строка 4 дашборда Node Exporter Full (`rYdddlPWk`).

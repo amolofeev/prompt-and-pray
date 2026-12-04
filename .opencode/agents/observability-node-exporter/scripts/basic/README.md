@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Basic CPU / Mem / Net / Disk
 
 Строка 2 дашборда Node Exporter Full (`rYdddlPWk`).

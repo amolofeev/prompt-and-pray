@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # System Misc
 
 Строка 8 дашборда Node Exporter Full (`rYdddlPWk`).

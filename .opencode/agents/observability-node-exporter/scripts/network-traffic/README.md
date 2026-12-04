@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Network Traffic
 
 Строка 13 дашборда Node Exporter Full (`rYdddlPWk`).

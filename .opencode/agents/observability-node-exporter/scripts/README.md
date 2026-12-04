@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # [AI] observability-node-exporter — скрипты дашборда Node Exporter Full (`rYdddlPWk`)
 
 Скрипты повторяют панели дашборда Grafana и отдают те же величины в виде

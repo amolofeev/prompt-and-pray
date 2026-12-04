@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Node Exporter
 
 Строка 16 дашборда Node Exporter Full (`rYdddlPWk`).

@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Quick CPU / Mem / Disk (строка 1)
 
 `quick.sh` — вся первая строка дашборда Node Exporter Full (`rYdddlPWk`)

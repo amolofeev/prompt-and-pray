@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # System Processes
 
 Строка 7 дашборда Node Exporter Full (`rYdddlPWk`).

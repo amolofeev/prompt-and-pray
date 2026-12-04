@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Storage Filesystem
 
 Строка 12 дашборда Node Exporter Full (`rYdddlPWk`).

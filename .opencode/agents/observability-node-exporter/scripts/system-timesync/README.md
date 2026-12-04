@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # System Timesync
 
 Строка 6 дашборда Node Exporter Full (`rYdddlPWk`).

@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # [AI] observability-logs — агент и его скрипты
 
 Директория агента. Определение агента — `agent.md`

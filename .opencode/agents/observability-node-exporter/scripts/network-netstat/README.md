@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Network Netstat
 
 Строка 15 дашборда Node Exporter Full (`rYdddlPWk`).

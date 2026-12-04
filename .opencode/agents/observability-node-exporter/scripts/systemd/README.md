@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Systemd
 
 Строка 10 дашборда Node Exporter Full (`rYdddlPWk`).

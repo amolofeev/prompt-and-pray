@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Hardware Misc
 
 Строка 9 дашборда Node Exporter Full (`rYdddlPWk`).

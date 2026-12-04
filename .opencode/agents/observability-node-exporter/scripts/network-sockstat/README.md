@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Network Sockstat
 
 Строка 14 дашборда Node Exporter Full (`rYdddlPWk`).

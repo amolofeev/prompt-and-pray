@@ -1,3 +1,7 @@
+---
+disabled: true
+---
+
 # Memory Vmstat
 
 Строка 5 дашборда Node Exporter Full (`rYdddlPWk`).
