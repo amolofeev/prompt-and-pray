@@ -14,15 +14,21 @@ disabled: true
 ├── agent.md      # frontmatter + системный промпт агента
 ├── README.md     # этот файл
 └── scripts/      # исполняемые скрипты агента
+    ├── filters.sh   # ось «фильтры»: метки, значения, стримы, поля
+    ├── metrics.sh   # ось «метрики»: счёт, динамика, объём
+    ├── logs.sh      # ось «логи»: выборка, топ, паттерны
+    └── _lib.sh      # общая библиотека (не запускается напрямую)
 ```
 
 ## Индекс скриптов
 
 | Скрипт | Назначение | Вызов |
 | --- | --- | --- |
-| `scripts/loki-services.sh` | Список `service_name` за окно (окно задаётся `--since`/`--from`) | `scripts/loki-services.sh --since 7d --json` |
-| `scripts/loki-logs.sh` | Логи сервиса/всех с фильтром по уровню (`eq`/`ge`/`ne`) и времени | `scripts/loki-logs.sh -s loki -l error` |
-| `scripts/loki-errors.sh` | Сводка ошибок: счёт, динамика, топ сообщений | `scripts/loki-errors.sh --service 'books.*'` |
+| `scripts/filters.sh` | Метки Loki, их значения, стримы, поля metadata | `scripts/filters.sh --values service_name` |
+| `scripts/metrics.sh` | Счёт по метке, динамика, объём — без тел сообщений | `scripts/metrics.sh --mode timeline --since 6h` |
+| `scripts/logs.sh` | Тела логов: выборка, топ сообщений, паттерны | `scripts/logs.sh -s loki -l error` |
+
+Подробности по каждому скрипту — `scripts/README.md`.
 
 ## Правила для скриптов
 
