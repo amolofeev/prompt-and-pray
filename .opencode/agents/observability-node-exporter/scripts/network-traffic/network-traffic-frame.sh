@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-frame.sh — Network Traffic / Network Traffic Frame.
 #
-# Повторяет панель «Network Traffic Frame» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Frame».
 # Ошибки кадров (frame) на приёме.
 #
 # Единица: pps. Серии: {{device}} - Rx in.

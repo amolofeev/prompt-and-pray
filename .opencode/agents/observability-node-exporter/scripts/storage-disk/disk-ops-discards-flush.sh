@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-ops-discards-flush.sh — Storage Disk / Disk Ops Discards / Flush.
 #
-# Повторяет панель «Disk Ops Discards / Flush» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Ops Discards / Flush».
 # Операции TRIM и flush в секунду.
 #
 # Единица: ops. Серии: {{device}} - Discards completed, {{device}} - Discards merged, {{device}} - Flush.

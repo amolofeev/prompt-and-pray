@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # exporter-file-descriptor-usage.sh — Node Exporter / Exporter File Descriptor Usage.
 #
-# Повторяет панель «Exporter File Descriptor Usage» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Exporter File Descriptor Usage».
 # File descriptors процесса экспортёра: занятые и лимит.
 #
 # Единица: short. Серии: Maximum open file descriptors, Open file descriptors.

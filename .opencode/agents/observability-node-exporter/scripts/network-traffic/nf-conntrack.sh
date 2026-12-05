@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # nf-conntrack.sh — Network Traffic / NF Conntrack.
 #
-# Повторяет панель «NF Conntrack» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «NF Conntrack».
 # NF conntrack: занятые записи и лимит.
 #
 # Единица: short. Серии: NF conntrack entries, NF conntrack limit.

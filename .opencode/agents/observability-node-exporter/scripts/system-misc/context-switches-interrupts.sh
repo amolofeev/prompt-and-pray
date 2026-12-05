@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # context-switches-interrupts.sh — System Misc / Context Switches / Interrupts.
 #
-# Повторяет панель «Context Switches / Interrupts» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Context Switches / Interrupts».
 # Context switches и аппаратные прерывания в секунду.
 #
 # Единица: ops. Серии: Context switches, Interrupts.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-shared-and-mapped.sh — Memory Meminfo / Memory Shared and Mapped.
 #
-# Повторяет панель «Memory Shared and Mapped» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Shared and Mapped».
 # Mapped и Shmem: память под mmap-файлы и разделяемую память/tmpfs.
 #
 # Единица: bytes. Серии: Mapped – Memory mapped from files (e.g., libraries, mmap), Shmem – Shared memory used by processes and tmpfs, ShmemHugePages – Shared memory (shmem/tmpfs) allocated with HugePages, PMD Mapped – Shmem/tmpfs backed by Transparent HugePages (PMD).

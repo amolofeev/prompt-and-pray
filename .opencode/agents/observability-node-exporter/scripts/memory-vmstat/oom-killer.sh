@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # oom-killer.sh — Memory Vmstat / OOM Killer.
 #
-# Повторяет панель «OOM Killer» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «OOM Killer».
 # OOM-killer: скорость убийств процессов из-за нехватки памяти (норма 0).
 #
 # Единица: ops. Серии: OOM Kills.

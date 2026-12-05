@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-directmap.sh — Memory Meminfo / Memory DirectMap.
 #
-# Повторяет панель «Memory DirectMap» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory DirectMap».
 # DirectMap: сколько памяти отображено страницами 4K/2M/1G.
 #
 # Единица: bytes. Серии: DirectMap 1G – Memory mapped with 1GB pages, DirectMap 2M – Memory mapped with 2MB pages, DirectMap 4K – Memory mapped with 4KB pages.

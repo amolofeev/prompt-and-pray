@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # systemd-sockets-current.sh — Systemd / Systemd Sockets Current.
 #
-# Повторяет панель «Systemd Sockets Current» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Systemd Sockets Current».
 # Текущие соединения по systemd-сокетам.
 #
 # Единица: short. Серии: {{ name }}.

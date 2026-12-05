@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pps-time-accuracy.sh — System Timesync / PPS Time Accuracy.
 #
-# Повторяет панель «PPS Time Accuracy» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «PPS Time Accuracy».
 # PPS: джиттер и сдвиг относительно системных часов.
 #
 # Единица: s. Серии: PPS Jitter, PPS Shift.

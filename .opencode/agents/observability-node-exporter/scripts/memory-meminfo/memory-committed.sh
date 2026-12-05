@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-committed.sh — Memory Meminfo / Memory Committed.
 #
-# Повторяет панель «Memory Committed» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Committed».
 # Committed_AS против CommitLimit: сколько памяти обещано процессам и предел.
 #
 # Единица: bytes. Серии: Committed_AS – Memory promised to processes (not necessarily used), CommitLimit - Max allowable committed memory.

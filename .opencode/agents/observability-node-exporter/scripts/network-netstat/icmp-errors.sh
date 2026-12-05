@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # icmp-errors.sh — Network Netstat / ICMP Errors.
 #
-# Повторяет панель «ICMP Errors» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «ICMP Errors».
 # Входящие ICMP-ошибки в секунду.
 #
 # Единица: pps. Серии: ICMP Rx In.

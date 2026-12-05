@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-operational-status.sh — Network Traffic / Network Operational Status.
 #
-# Повторяет панель «Network Operational Status» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Operational Status».
 # Статус линка: up/down (carrier) по интерфейсам.
 #
 # Единица: bool_yes_no. Серии: {{device}} - Physical link.

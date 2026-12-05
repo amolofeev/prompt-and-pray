@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # irq-detail.sh — System Misc / IRQ Detail.
 #
-# Повторяет панель «IRQ Detail» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «IRQ Detail».
 # Детализация IRQ по типу и устройству; нужен collector.interrupts.
 #
 # Единица: ops. Серии: {{ type }} - {{ info }}.

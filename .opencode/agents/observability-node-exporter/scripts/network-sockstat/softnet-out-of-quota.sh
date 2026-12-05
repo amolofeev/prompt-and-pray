@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # softnet-out-of-quota.sh — Network Sockstat / Softnet Out of Quota.
 #
-# Повторяет панель «Softnet Out of Quota» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Softnet Out of Quota».
 # Softnet: сколько раз не успели разобрать очередь (times squeezed).
 #
 # Единица: eps. Серии: CPU {{cpu}} - Times Squeezed.

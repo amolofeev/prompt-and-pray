@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-collision.sh — Network Traffic / Network Traffic Collision.
 #
-# Повторяет панель «Network Traffic Collision» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Collision».
 # Коллизии при передаче (half-duplex/legacy).
 #
 # Единица: pps. Серии: {{device}} - Tx out.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cpu.sh — CPU / Memory / Net / Disk / CPU.
 #
-# Повторяет панель «CPU» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «CPU».
 # CPU по режимам (system/user/nice/iowait/irq/softirq/steal/idle), нормировано на число ядер.
 #
 # Единица: percentunit. Серии: System - Processes executing in kernel mode, User - Normal processes executing in user mode, Nice - Niced processes executing in user mode, Iowait - Waiting for I/O to complete, Irq - Servicing interrupts, Softirq - Servicing softirqs, Steal - Time spent in other operating systems when running in a virtualized environment, Idle - Waiting for something to happen, Guest CPU usage.

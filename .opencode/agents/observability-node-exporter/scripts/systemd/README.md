@@ -4,7 +4,7 @@ disabled: true
 
 # Systemd
 
-Строка 10 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 10.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

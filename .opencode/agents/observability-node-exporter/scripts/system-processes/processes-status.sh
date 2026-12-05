@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # processes-status.sh — System Processes / Processes Status.
 #
-# Повторяет панель «Processes Status» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Processes Status».
 # Процессы: blocked (ждут IO) и running (готовы к CPU).
 #
 # Единица: short. Серии: Blocked (I/O Wait), Runnable (Ready for CPU).

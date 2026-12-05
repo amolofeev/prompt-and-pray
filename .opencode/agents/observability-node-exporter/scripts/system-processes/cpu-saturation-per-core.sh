@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cpu-saturation-per-core.sh — System Processes / CPU Saturation per Core.
 #
-# Повторяет панель «CPU Saturation per Core» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «CPU Saturation per Core».
 # Насыщение CPU по ядрам: доля ожидания в очереди от (running+waiting).
 #
 # Единица: percentunit. Серии: CPU {{cpu}}.

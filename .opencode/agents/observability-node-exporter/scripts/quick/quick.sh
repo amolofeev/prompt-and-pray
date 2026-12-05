@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# quick.sh — строка 1 дашборда Node Exporter Full: «Quick CPU / Mem / Disk».
+# quick.sh — строка 1 дашборда: «Quick CPU / Mem / Disk».
 #
-# Повторяет 11 панелей строки 1 выражениями из дашборда (rYdddlPWk):
+# Повторяет 11 панелей строки 1 выражениями из дашборда:
 #   Pressure (CPU/Mem/I/O/Irq), CPU Busy, Sys Load, RAM Used, SWAP Used,
 #   Root FS Used, CPU Cores, RAM Total, SWAP Total, RootFS Total, Uptime.
 #

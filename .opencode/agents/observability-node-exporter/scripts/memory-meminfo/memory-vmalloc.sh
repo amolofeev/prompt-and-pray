@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-vmalloc.sh — Memory Meminfo / Memory Vmalloc.
 #
-# Повторяет панель «Memory Vmalloc» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Vmalloc».
 # Vmalloc: всего/использовано/крупнейший свободный блок.
 #
 # Единица: bytes. Серии: Vmalloc Free Chunk – Largest available block in vmalloc area, Vmalloc Total – Total size of the vmalloc memory area, Vmalloc Used – Portion of vmalloc area currently in use.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-iops.sh — CPU / Memory / Net / Disk / Disk IOps.
 #
-# Повторяет панель «Disk IOps» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk IOps».
 # IOPS диска: завершённые чтения/записи в секунду по устройствам.
 #
 # Единица: iops. Серии: {{device}} - Read, {{device}} - Write.

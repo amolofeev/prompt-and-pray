@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # systemd-sockets-accepted.sh — Systemd / Systemd Sockets Accepted.
 #
-# Повторяет панель «Systemd Sockets Accepted» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Systemd Sockets Accepted».
 # Принятые соединения по systemd-сокетам в секунду.
 #
 # Единица: eps. Серии: {{ name }}.

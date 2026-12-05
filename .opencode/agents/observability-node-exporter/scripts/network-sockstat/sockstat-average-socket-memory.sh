@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sockstat-average-socket-memory.sh — Network Sockstat / Sockstat Average Socket Memory.
 #
-# Повторяет панель «Sockstat Average Socket Memory» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Sockstat Average Socket Memory».
 # Средняя память на один TCP/UDP сокет (для тюнинга буферов).
 #
 # Единица: bytes. Серии: TCP, UDP.

@@ -4,7 +4,7 @@ disabled: true
 
 # Network Sockstat
 
-Строка 14 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 14.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # node-exporter-scrape-time.sh — Node Exporter / Node Exporter Scrape Time.
 #
-# Повторяет панель «Node Exporter Scrape Time» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Node Exporter Scrape Time».
 # Время скрейпа по каждому коллектору node_exporter.
 #
 # Единица: s. Серии: {{collector}}.

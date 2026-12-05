@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-carrier-errors.sh — Network Traffic / Network Traffic Carrier Errors.
 #
-# Повторяет панель «Network Traffic Carrier Errors» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Carrier Errors».
 # Carrier-ошибки передачи (кабель/duplex).
 #
 # Единица: pps. Серии: {{device}} - Tx out.

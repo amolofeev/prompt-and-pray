@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # softnet-rps.sh — Network Sockstat / Softnet RPS.
 #
-# Повторяет панель «Softnet RPS» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Softnet RPS».
 # RPS: пакеты, обработанные/дропнутые по CPU.
 #
 # Единица: pps. Серии: CPU {{cpu}} - Processed, CPU {{cpu}} - Dropped.

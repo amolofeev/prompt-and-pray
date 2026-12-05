@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-stat-transient.sh — Network Netstat / TCP Stat Transient.
 #
-# Повторяет панель «TCP Stat Transient» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP Stat Transient».
 # TCP-сокеты в переходных состояниях: syn_sent, syn_recv, fin_wait1, close, last_ack, closing.
 #
 # Единица: short. Серии: SYN_SENT, SYN_RECV, FIN_WAIT1, CLOSE, LAST_ACK, CLOSING.

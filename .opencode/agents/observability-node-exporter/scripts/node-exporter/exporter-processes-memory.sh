@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # exporter-processes-memory.sh — Node Exporter / Exporter Processes Memory.
 #
-# Повторяет панель «Exporter Processes Memory» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Exporter Processes Memory».
 # Память процесса экспортёра: virtual и лимит.
 #
 # Единица: bytes. Серии: Virtual Memory, Virtual Memory Limit.

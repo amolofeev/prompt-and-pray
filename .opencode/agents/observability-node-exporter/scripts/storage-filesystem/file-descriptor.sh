@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # file-descriptor.sh — Storage Filesystem / File Descriptor.
 #
-# Повторяет панель «File Descriptor» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «File Descriptor».
 # File descriptors: занятые против максимального лимита.
 #
 # Единица: short. Серии: Max open files, Open files.

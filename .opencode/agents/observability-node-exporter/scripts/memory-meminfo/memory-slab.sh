@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-slab.sh — Memory Meminfo / Memory Slab.
 #
-# Повторяет панель «Memory Slab» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Slab».
 # Slab-память ядра: reclaimable и unreclaimable.
 #
 # Единица: bytes. Серии: SUnreclaim – Non-reclaimable slab memory (kernel objects), SReclaimable – Potentially reclaimable slab memory (e.g., inode cache).

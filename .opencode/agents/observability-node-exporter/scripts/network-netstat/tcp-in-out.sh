@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-in-out.sh — Network Netstat / TCP In / Out.
 #
-# Повторяет панель «TCP In / Out» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP In / Out».
 # TCP-сегменты rx/tx в секунду.
 #
 # Единица: pps. Серии: TCP Rx in, TCP Tx out.

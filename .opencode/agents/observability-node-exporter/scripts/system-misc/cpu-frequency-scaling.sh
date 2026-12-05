@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cpu-frequency-scaling.sh — System Misc / CPU Frequency Scaling.
 #
-# Повторяет панель «CPU Frequency Scaling» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «CPU Frequency Scaling».
 # Частоты CPU по ядрам и разрешённые min/max.
 #
 # Единица: hertz. Серии: CPU {{ cpu }}, Max, Min.

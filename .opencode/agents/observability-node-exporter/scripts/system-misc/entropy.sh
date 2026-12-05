@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # entropy.sh — System Misc / Entropy.
 #
-# Повторяет панель «Entropy» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Entropy».
 # Entropy: доступные биты и размер пула.
 #
 # Единица: decbits. Серии: Entropy available, Entropy pool max.

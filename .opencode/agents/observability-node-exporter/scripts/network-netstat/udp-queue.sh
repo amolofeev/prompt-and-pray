@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # udp-queue.sh — Network Netstat / UDP Queue.
 #
-# Повторяет панель «UDP Queue» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «UDP Queue».
 # Очереди UDP rx/tx.
 #
 # Единица: short. Серии: UDP Rx in Queue, UDP Tx out Queue.

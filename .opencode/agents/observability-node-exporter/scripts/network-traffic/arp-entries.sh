@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # arp-entries.sh — Network Traffic / ARP Entries.
 #
-# Повторяет панель «ARP Entries» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «ARP Entries».
 # Число ARP-записей по интерфейсам.
 #
 # Единица: short. Серии: {{ device }} ARP Table.

@@ -4,7 +4,7 @@ disabled: true
 
 # Node Exporter
 
-Строка 16 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 16.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

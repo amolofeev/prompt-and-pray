@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-unevictable-and-mlocked.sh — Memory Meminfo / Memory Unevictable and MLocked.
 #
-# Повторяет панель «Memory Unevictable and MLocked» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Unevictable and MLocked».
 # Невыгружаемая память: Unevictable и Mlocked.
 #
 # Единица: bytes. Серии: Unevictable – Kernel-pinned memory (not swappable), Mlocked – Application-locked memory via mlock().

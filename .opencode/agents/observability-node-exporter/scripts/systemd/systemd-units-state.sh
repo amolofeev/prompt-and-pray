@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # systemd-units-state.sh — Systemd / Systemd Units State.
 #
-# Повторяет панель «Systemd Units State» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Systemd Units State».
 # Число systemd-юнитов по состояниям (active/failed/…).
 #
 # Единица: short. Серии: Activating, Active, Deactivating, Failed, Inactive.

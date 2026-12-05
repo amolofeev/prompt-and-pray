@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-connections.sh — Network Netstat / TCP Connections.
 #
-# Повторяет панель «TCP Connections» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP Connections».
 # Текущие TCP-соединения и максимальный лимит.
 #
 # Единица: short. Серии: Current Connections, Max Connections.

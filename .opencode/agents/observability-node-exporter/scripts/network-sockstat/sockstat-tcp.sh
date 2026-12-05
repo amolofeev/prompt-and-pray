@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sockstat-tcp.sh — Network Sockstat / Sockstat TCP.
 #
-# Повторяет панель «Sockstat TCP» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Sockstat TCP».
 # TCP-сокеты: allocated, in-use, orphan, TIME_WAIT.
 #
 # Единица: short. Серии: Allocated Sockets, In-Use Sockets, Orphaned Sockets, TIME_WAIT Sockets.

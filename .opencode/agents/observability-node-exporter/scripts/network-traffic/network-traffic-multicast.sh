@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-multicast.sh — Network Traffic / Network Traffic Multicast.
 #
-# Повторяет панель «Network Traffic Multicast» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Multicast».
 # Входящий multicast в секунду.
 #
 # Единица: pps. Серии: {{device}} - Rx in.

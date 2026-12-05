@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # power-supply.sh — Hardware Misc / Power Supply.
 #
-# Повторяет панель «Power Supply» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Power Supply».
 # Онлайн-статус блоков питания (1 = активен).
 #
 # Единица: bool_yes_no. Серии: {{ power_supply }} online.

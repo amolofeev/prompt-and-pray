@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-socket-queue.sh — Network Netstat / TCP Socket Queue.
 #
-# Повторяет панель «TCP Socket Queue» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP Socket Queue».
 # Очереди TCP-сокета: rx_queued (приложение не читает) и tx_queued (не отправляется).
 #
 # Единица: bytes. Серии: RX Queued (waiting to be read), TX Queued (waiting to be sent).

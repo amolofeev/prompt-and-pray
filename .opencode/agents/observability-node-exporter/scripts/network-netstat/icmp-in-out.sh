@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # icmp-in-out.sh — Network Netstat / ICMP In / Out.
 #
-# Повторяет панель «ICMP In / Out» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «ICMP In / Out».
 # ICMP-сообщения rx/tx в секунду.
 #
 # Единица: pps. Серии: ICMP Rx in, ICMP Tx out.

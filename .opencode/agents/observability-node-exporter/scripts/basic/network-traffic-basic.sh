@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-basic.sh — Basic CPU / Mem / Net / Disk / Network Traffic Basic.
 #
-# Повторяет панель «Network Traffic Basic» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Basic».
 # Сетевой трафик по интерфейсам: rx/tx в бит/с.
 #
 # Единица: bps. Серии: Rx {{device}}, Tx {{device}}.

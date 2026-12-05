@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-drop.sh — Network Traffic / Network Traffic Drop.
 #
-# Повторяет панель «Network Traffic Drop» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Drop».
 # Дропы пакетов rx/tx в секунду.
 #
 # Единица: pps. Серии: {{device}} - Rx in, {{device}} - Tx out.

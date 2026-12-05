@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-lru-active-inactive.sh — Memory Meminfo / Memory LRU Active / Inactive (%).
 #
-# Повторяет панель «Memory LRU Active / Inactive (%)» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory LRU Active / Inactive (%)».
 # Доля active/inactive страниц LRU от всей RAM.
 #
 # Единица: percentunit. Серии: Inactive – Less recently used memory, more likely to be reclaimed, Active – Recently used memory, retained unless under pressure.

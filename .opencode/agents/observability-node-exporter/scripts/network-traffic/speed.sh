@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # speed.sh — Network Traffic / Speed.
 #
-# Повторяет панель «Speed» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Speed».
 # Максимальная скорость интерфейса в бит/с (паспортная, не текущая).
 #
 # Единица: bps. Серии: {{ device }}.

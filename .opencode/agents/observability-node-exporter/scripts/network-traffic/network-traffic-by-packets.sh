@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-by-packets.sh — Network Traffic / Network Traffic by Packets.
 #
-# Повторяет панель «Network Traffic by Packets» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic by Packets».
 # Пакеты rx/tx в секунду по интерфейсам.
 #
 # Единица: pps. Серии: {{device}} - Rx in, {{device}} - Tx out.

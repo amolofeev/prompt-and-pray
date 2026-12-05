@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-r-w-merged.sh — Storage Disk / Disk R/W Merged.
 #
-# Повторяет панель «Disk R/W Merged» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk R/W Merged».
 # Слитые (merged) запросы чтения/записи в секунду.
 #
 # Единица: iops. Серии: {{device}} - Read, {{device}} - Write.

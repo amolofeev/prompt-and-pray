@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-nohandler.sh — Network Traffic / Network Traffic NoHandler.
 #
-# Повторяет панель «Network Traffic NoHandler» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic NoHandler».
 # Пакеты без обработчика протокола в секунду.
 #
 # Единица: pps. Серии: {{device}} - Rx in.

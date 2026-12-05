@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-hugepages.sh — Memory Meminfo / Memory HugePages.
 #
-# Повторяет панель «Memory HugePages» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory HugePages».
 # HugePages: used/reserved/surplus/total в байтах.
 #
 # Единица: bytes. Серии: HugePages Used – Currently allocated, HugePages Reserved – Promised but unused, HugePages Surplus – Dynamic pool extension, HugePages Total – Reserved memory.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # average-queue-size.sh — Storage Disk / Average Queue Size.
 #
-# Повторяет панель «Average Queue Size» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Average Queue Size».
 # Средняя длина очереди запросов к диску.
 #
 # Единица: none. Серии: {{device}}.

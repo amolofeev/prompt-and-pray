@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # processes-detailed-states.sh — System Processes / Processes Detailed States.
 #
-# Повторяет панель «Processes Detailed States» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Processes Detailed States».
 # Процессы по состояниям (running/sleeping/zombie); нужен collector.processes.
 #
 # Единица: short. Серии: {{ state }}.

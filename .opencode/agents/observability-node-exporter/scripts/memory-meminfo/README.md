@@ -4,7 +4,7 @@ disabled: true
 
 # Memory Meminfo
 
-Строка 4 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 4.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

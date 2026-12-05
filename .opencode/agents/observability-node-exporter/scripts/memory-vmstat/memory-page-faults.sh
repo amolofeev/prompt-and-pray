@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-page-faults.sh — Memory Vmstat / Memory Page Faults.
 #
-# Повторяет панель «Memory Page Faults» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Page Faults».
 # Page faults: всего, major (с диска) и minor (без диска) в секунду.
 #
 # Единица: ops. Серии: Pgfault - Page major and minor fault ops, Pgmajfault - Major page fault ops, Pgminfault - Minor page fault ops.

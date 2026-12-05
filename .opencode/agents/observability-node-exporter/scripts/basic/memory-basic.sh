@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-basic.sh — Basic CPU / Mem / Net / Disk / Memory Basic.
 #
-# Повторяет панель «Memory Basic» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Basic».
 # Память и swap: total, used, cache+buffer, free, swap used (байты).
 #
 # Единица: bytes. Серии: Total, Used, Cache + Buffer, Free, Swap used.

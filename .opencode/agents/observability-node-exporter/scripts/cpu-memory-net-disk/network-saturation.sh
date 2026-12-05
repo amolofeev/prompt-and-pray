@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-saturation.sh — CPU / Memory / Net / Disk / Network Saturation.
 #
-# Повторяет панель «Network Saturation» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Saturation».
 # Насыщение интерфейса: доля от максимальной скорости линка (rx/tx).
 #
 # Единица: percentunit. Серии: {{device}} - Rx in, {{device}} - Tx out.

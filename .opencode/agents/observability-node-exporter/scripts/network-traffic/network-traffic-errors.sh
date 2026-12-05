@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-errors.sh — Network Traffic / Network Traffic Errors.
 #
-# Повторяет панель «Network Traffic Errors» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Errors».
 # Ошибки пакетов rx/tx в секунду.
 #
 # Единица: pps. Серии: {{device}} - Rx in, {{device}} - Tx out.

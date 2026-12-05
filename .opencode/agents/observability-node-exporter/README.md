@@ -7,8 +7,9 @@ disabled: true
 Директория агента. Определение — `agent.md` (ID
 `observability-node-exporter`).
 
-Скрипты лежат рядом, в `scripts/`, и повторяют панели дашборда Node Exporter
-Full (`rYdddlPWk`). Имена: `scripts/<строка>/<панель>.sh`, discovery — в корне
+Скрипты лежат рядом, в `scripts/`, и повторяют панели дашборда
+[Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/).
+Имена: `scripts/<строка>/<панель>.sh`, discovery — в корне
 `scripts/`.
 
 ## Структура
@@ -20,7 +21,6 @@ Full (`rYdddlPWk`). Имена: `scripts/<строка>/<панель>.sh`, disc
 └── scripts/               # исполняемые скрипты агента
     ├── discover.sh        # шаг 0: датасорсы и цели
     ├── _lib.sh            # общая часть скриптов панелей
-    ├── _generate.py       # генератор скриптов из каталога панелей
     ├── README.md          # общая документация по скриптам
     ├── quick/             # строка 1: Quick CPU / Mem / Disk
     ├── basic/             # строка 2: Basic

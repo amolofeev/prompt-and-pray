@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-errors.sh — Network Netstat / TCP Errors.
 #
-# Повторяет панель «TCP Errors» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP Errors».
 # TCP-ошибки: переполнения listen, дропы, ретрансмиты, RST, таймауты.
 #
 # Единица: pps. Серии: Listen Overflows, Listen Drops, SYN Retransmits, Segment Retransmits, Receive Errors, RST Sent, Receive Queue Drops, Out-of-order Queued, TCP Timeouts.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # mtu.sh — Network Traffic / MTU.
 #
-# Повторяет панель «MTU» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «MTU».
 # MTU интерфейсов.
 #
 # Единица: none. Серии: {{ device }}.

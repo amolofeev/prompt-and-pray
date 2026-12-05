@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-i-o-utilization.sh — CPU / Memory / Net / Disk / Disk I/O Utilization.
 #
-# Повторяет панель «Disk I/O Utilization» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk I/O Utilization».
 # Занятость диска: доля времени, когда устройство активно обслуживало IO.
 #
 # Единица: percentunit. Серии: {{device}}.

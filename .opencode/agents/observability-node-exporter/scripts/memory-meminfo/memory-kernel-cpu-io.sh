@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-kernel-cpu-io.sh — Memory Meminfo / Memory Kernel / CPU / IO.
 #
-# Повторяет панель «Memory Kernel / CPU / IO» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Kernel / CPU / IO».
 # Память ядра: KernelStack, PerCPU, Bounce-буферы.
 #
 # Единица: bytes. Серии: KernelStack – Kernel stack memory (per-thread, non-reclaimable), PerCPU – Dynamically allocated per-CPU memory (used by kernel modules), Bounce Memory – I/O buffer for DMA-limited devices.

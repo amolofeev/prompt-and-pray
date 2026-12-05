@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # time-synchronized-drift.sh — System Timesync / Time Synchronized Drift.
 #
-# Повторяет панель «Time Synchronized Drift» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Time Synchronized Drift».
 # Дрейф часов: оценённая и максимальная ошибка, смещение относительно эталона.
 #
 # Единица: s. Серии: Estimated error, Offset local vs reference, Maximum error.

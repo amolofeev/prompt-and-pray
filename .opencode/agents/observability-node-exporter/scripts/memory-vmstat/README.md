@@ -4,7 +4,7 @@ disabled: true
 
 # Memory Vmstat
 
-Строка 5 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 5.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

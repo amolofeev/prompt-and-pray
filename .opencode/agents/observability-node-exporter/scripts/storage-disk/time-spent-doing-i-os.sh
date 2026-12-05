@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # time-spent-doing-i-os.sh — Storage Disk / Time Spent Doing I/Os.
 #
-# Повторяет панель «Time Spent Doing I/Os» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Time Spent Doing I/Os».
 # Время, которое диск тратил на IO: general, discard/TRIM, flush кеша.
 #
 # Единица: percentunit. Серии: {{device}} - General IO, {{device}} - Discard/TRIM, {{device}} - Flush (write cache).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-read-write-iops.sh — Storage Disk / Disk Read/Write IOps.
 #
-# Повторяет панель «Disk Read/Write IOps» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Read/Write IOps».
 # IOPS диска по устройствам (read/write после merge).
 #
 # Единица: iops. Серии: {{device}} - Read, {{device}} - Write.

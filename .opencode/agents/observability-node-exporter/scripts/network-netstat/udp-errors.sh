@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # udp-errors.sh — Network Netstat / UDP Errors.
 #
-# Повторяет панель «UDP Errors» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «UDP Errors».
 # UDP-ошибки: нет слушателя, переполнение буферов rx/tx.
 #
 # Единица: pps. Серии: UDP Rx in Errors, UDP No Listener, UDPLite Rx in Errors, UDP Rx in Buffer Errors, UDP Tx out Buffer Errors.

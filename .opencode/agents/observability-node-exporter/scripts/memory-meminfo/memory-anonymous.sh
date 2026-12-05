@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-anonymous.sh — Memory Meminfo / Memory Anonymous.
 #
-# Повторяет панель «Memory Anonymous» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Anonymous».
 # Анонимная память: AnonPages и AnonHugePages.
 #
 # Единица: bytes. Серии: AnonHugePages – Anonymous memory using HugePages, AnonPages – Anonymous memory (non-file-backed).

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-direct-transition.sh — Network Netstat / TCP Direct Transition.
 #
-# Повторяет панель «TCP Direct Transition» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP Direct Transition».
 # Открытия TCP: активные (исходящие) и пассивные (входящие) в секунду.
 #
 # Единица: eps. Серии: Active Opens, Passive Opens.

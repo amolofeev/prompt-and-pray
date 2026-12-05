@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # processes-forks.sh — System Processes / Processes Forks.
 #
-# Повторяет панель «Processes Forks» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Processes Forks».
 # Форки: скорость создания процессов в секунду.
 #
 # Единица: ops. Серии: Process Forks per second.

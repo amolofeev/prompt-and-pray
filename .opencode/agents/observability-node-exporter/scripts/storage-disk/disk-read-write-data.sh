@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-read-write-data.sh — Storage Disk / Disk Read/Write Data.
 #
-# Повторяет панель «Disk Read/Write Data» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Read/Write Data».
 # Байты чтения/записи с диска в секунду.
 #
 # Единица: Bps. Серии: {{device}} - Read, {{device}} - Write.

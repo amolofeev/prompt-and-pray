@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # file-nodes-free.sh — Storage Filesystem / File Nodes Free.
 #
-# Повторяет панель «File Nodes Free» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «File Nodes Free».
 # Свободные inodes по ФС (мало — файлы не создать даже при свободном месте).
 #
 # Единица: short. Серии: {{mountpoint}}.

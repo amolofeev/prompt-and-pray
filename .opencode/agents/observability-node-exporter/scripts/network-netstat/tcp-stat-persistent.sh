@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-stat-persistent.sh — Network Netstat / TCP Stat Persistent.
 #
-# Повторяет панель «TCP Stat Persistent» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP Stat Persistent».
 # TCP-сокеты в устойчивых состояниях: established, fin_wait2, listen, time_wait, close_wait.
 #
 # Единица: short. Серии: Established, FIN_WAIT2, Listen, TIME_WAIT, CLOSE_WAIT.

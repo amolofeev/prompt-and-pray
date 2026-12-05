@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-pages-swap-in-out.sh — Memory Vmstat / Memory Pages Swap In / Out.
 #
-# Повторяет панель «Memory Pages Swap In / Out» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Pages Swap In / Out».
 # Swap in/out: скорость подкачки страниц.
 #
 # Единица: ops. Серии: Pswpin - Pages swapped in, Pswpout - Pages swapped out.

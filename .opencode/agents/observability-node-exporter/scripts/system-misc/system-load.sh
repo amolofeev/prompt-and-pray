@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # system-load.sh — System Misc / System Load.
 #
-# Повторяет панель «System Load» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «System Load».
 # Load average 1/5/15 минут и число ядер для сравнения.
 #
 # Единица: short. Серии: Load 1m, Load 5m, Load 15m, CPU Core Count.

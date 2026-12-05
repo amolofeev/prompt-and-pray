@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-pages-in-out.sh — Memory Vmstat / Memory Pages In / Out.
 #
-# Повторяет панель «Memory Pages In / Out» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Pages In / Out».
 # Page in/out: скорость чтения/записи страниц с диска (/proc/vmstat).
 #
 # Единица: ops. Серии: Pagesin - Page in ops, Pagesout - Page out ops.

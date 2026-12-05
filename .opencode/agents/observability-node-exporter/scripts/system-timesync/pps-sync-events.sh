@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pps-sync-events.sh — System Timesync / PPS Sync Events.
 #
-# Повторяет панель «PPS Sync Events» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «PPS Sync Events».
 # PPS: события калибровки, ошибок и превышения стабильности в секунду.
 #
 # Единица: ops. Серии: PPS Calibrations/sec, PPS Errors/sec, PPS Stability Exceeded/sec, PPS Jitter Events/sec.

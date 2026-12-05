@@ -4,7 +4,7 @@ disabled: true
 
 # Storage Filesystem
 
-Строка 12 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 12.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

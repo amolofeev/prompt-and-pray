@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # instantaneous-queue-size.sh — Storage Disk / Instantaneous Queue Size.
 #
-# Повторяет панель «Instantaneous Queue Size» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Instantaneous Queue Size».
 # Мгновенное число запросов в очереди диска.
 #
 # Единица: none. Серии: {{device}}.

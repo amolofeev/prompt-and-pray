@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # filesystem-used.sh — CPU / Memory / Net / Disk / Filesystem Used.
 #
-# Повторяет панель «Filesystem Used» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Filesystem Used».
 # Занятое место на ФС в байтах (size − avail) по mountpoint.
 #
 # Единица: bytes. Серии: {{mountpoint}}.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-writeback-and-dirty.sh — Memory Meminfo / Memory Writeback and Dirty.
 #
-# Повторяет панель «Memory Writeback and Dirty» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory Writeback and Dirty».
 # Dirty/Writeback память: изменённые страницы, ждущие и идущие на диск.
 #
 # Единица: bytes. Серии: Writeback – Memory currently being flushed to disk, WritebackTmp – FUSE temporary writeback buffers, Dirty – Memory marked dirty (pending write to disk), NFS Unstable – Pages sent to NFS server, awaiting storage commit.

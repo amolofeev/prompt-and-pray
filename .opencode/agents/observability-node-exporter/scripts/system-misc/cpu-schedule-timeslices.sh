@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cpu-schedule-timeslices.sh — System Misc / CPU Schedule Timeslices.
 #
-# Повторяет панель «CPU Schedule Timeslices» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «CPU Schedule Timeslices».
 # Таймслайсы планировщика в секунду по ядрам.
 #
 # Единица: ops. Серии: CPU {{ cpu }}.

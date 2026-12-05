@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-throughput.sh — CPU / Memory / Net / Disk / Disk Throughput.
 #
-# Повторяет панель «Disk Throughput» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Throughput».
 # Throughput диска: байты чтения/записи в секунду по устройствам.
 #
 # Единица: Bps. Серии: {{device}} - Read, {{device}} - Write.

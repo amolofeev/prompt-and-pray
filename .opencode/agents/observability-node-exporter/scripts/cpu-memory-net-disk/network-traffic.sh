@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic.sh — CPU / Memory / Net / Disk / Network Traffic.
 #
-# Повторяет панель «Network Traffic» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic».
 # Сетевой трафик rx/tx по интерфейсам в бит/с.
 #
 # Единица: bps. Серии: {{device}} - Rx in, {{device}} - Tx out.

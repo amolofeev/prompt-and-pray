@@ -21,8 +21,7 @@ permissions:
 `node_exporter` с самой машины: CPU и его режимы, память, swap, диски и
 файловые системы, сетевые интерфейсы, температуру, вентиляторы, питание,
 entropy, systemd-юниты, синхронизацию времени. Источник — Prometheus, доступ
-через `gcx`. Значения повторяют панели дашборда Node Exporter Full
-(`rYdddlPWk`), скрипты лежат в
+через `gcx`. Значения повторяют панели дашборда Grafana, скрипты лежат в
 `.opencode/agents/observability-node-exporter/scripts/`, запуск — из корня
 проекта.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # filesystem-space-available.sh — CPU / Memory / Net / Disk / Filesystem Space Available.
 #
-# Повторяет панель «Filesystem Space Available» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Filesystem Space Available».
 # Свободное место на ФС в байтах по mountpoint.
 #
 # Единица: bytes. Серии: {{mountpoint}}.

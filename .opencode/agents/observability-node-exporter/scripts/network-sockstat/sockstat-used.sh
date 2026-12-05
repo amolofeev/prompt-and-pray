@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sockstat-used.sh — Network Sockstat / Sockstat Used.
 #
-# Повторяет панель «Sockstat Used» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Sockstat Used».
 # Всего используемых сокетов всех протоколов.
 #
 # Единица: short. Серии: Total sockets.

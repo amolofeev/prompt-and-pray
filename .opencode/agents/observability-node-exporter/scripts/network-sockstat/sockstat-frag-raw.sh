@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sockstat-frag-raw.sh — Network Sockstat / Sockstat FRAG / RAW.
 #
-# Повторяет панель «Sockstat FRAG / RAW» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Sockstat FRAG / RAW».
 # FRAG и RAW сокеты in-use.
 #
 # Единица: short. Серии: FRAG - In-Use Sockets, RAW - In-Use Sockets.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # systemd-sockets-refused.sh — Systemd / Systemd Sockets Refused.
 #
-# Повторяет панель «Systemd Sockets Refused» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Systemd Sockets Refused».
 # Отказы соединений по systemd-сокетам в секунду.
 #
 # Единица: eps. Серии: {{ name }}.

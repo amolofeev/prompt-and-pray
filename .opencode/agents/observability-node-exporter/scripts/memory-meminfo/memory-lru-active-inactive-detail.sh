@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory-lru-active-inactive-detail.sh — Memory Meminfo / Memory LRU Active / Inactive Detail.
 #
-# Повторяет панель «Memory LRU Active / Inactive Detail» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory LRU Active / Inactive Detail».
 # Детализация LRU: active/inactive отдельно для file-backed и anon-страниц.
 #
 # Единица: bytes. Серии: Inactive_file - File-backed memory on inactive LRU list, Inactive_anon – Anonymous memory on inactive LRU (incl. tmpfs & swap cache), Active_file - File-backed memory on active LRU list, Active_anon – Anonymous memory on active LRU (incl. tmpfs & swap cache).

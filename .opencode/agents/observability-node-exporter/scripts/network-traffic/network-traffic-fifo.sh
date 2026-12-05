@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-fifo.sh — Network Traffic / Network Traffic Fifo.
 #
-# Повторяет панель «Network Traffic Fifo» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Fifo».
 # Переполнения FIFO-буферов rx/tx.
 #
 # Единица: pps. Серии: {{device}} - Rx in, {{device}} - Tx out.

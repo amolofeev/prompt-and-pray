@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # time-synchronized-status.sh — System Timesync / Time Synchronized Status.
 #
-# Повторяет панель «Time Synchronized Status» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Time Synchronized Status».
 # Статус синхронизации времени (1 = ок) и коэффициент частотной подстройки.
 #
 # Единица: short. Серии: Sync status (1 = ok), Frequency Adjustment.

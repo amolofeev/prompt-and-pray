@@ -4,7 +4,7 @@ disabled: true
 
 # CPU / Memory / Net / Disk
 
-Строка 3 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 3.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

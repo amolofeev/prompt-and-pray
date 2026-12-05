@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-syncookie.sh — Network Netstat / TCP SynCookie.
 #
-# Повторяет панель «TCP SynCookie» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP SynCookie».
 # SYN cookies: отправлено/проверено/провалено (защита от SYN-flood).
 #
 # Единица: eps. Серии: SYN Cookies Failed, SYN Cookies Validated, SYN Cookies Sent.

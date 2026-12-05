@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # time-pll-adjust.sh — System Timesync / Time PLL Adjust.
 #
-# Повторяет панель «Time PLL Adjust» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Time PLL Adjust».
 # PLL time constant: скорость/стабильность подстройки часов.
 #
 # Единица: short. Серии: PLL Time Constant.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # netstat-ip-in-out-octets.sh — Network Netstat / Netstat IP In / Out Octets.
 #
-# Повторяет панель «Netstat IP In / Out Octets» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Netstat IP In / Out Octets».
 # IP-октеты rx/tx в секунду (/proc/net/netstat).
 #
 # Единица: Bps. Серии: IP Rx in, IP Tx out.

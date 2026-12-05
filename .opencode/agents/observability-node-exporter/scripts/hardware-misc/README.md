@@ -4,7 +4,7 @@ disabled: true
 
 # Hardware Misc
 
-Строка 9 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 9.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # threads-number-and-limit.sh — System Processes / Threads Number and Limit.
 #
-# Повторяет панель «Threads Number and Limit» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Threads Number and Limit».
 # Занятые потоки и максимальный лимит потоков.
 #
 # Единица: short. Серии: Allocated threads, Threads limit.

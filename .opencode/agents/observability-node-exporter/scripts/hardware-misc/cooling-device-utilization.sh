@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cooling-device-utilization.sh — Hardware Misc / Cooling Device Utilization.
 #
-# Повторяет панель «Cooling Device Utilization» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Cooling Device Utilization».
 # Загрузка кулеров (fan/throttle) относительно максимума, %.
 #
 # Единица: percent. Серии: {{name}} - {{type}}.

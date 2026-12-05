@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # exporter-process-cpu-usage.sh — Node Exporter / Exporter Process CPU Usage.
 #
-# Повторяет панель «Exporter Process CPU Usage» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Exporter Process CPU Usage».
 # CPU, потребляемый процессом node_exporter (user+system).
 #
 # Единица: percentunit. Серии: Process CPU Usage.

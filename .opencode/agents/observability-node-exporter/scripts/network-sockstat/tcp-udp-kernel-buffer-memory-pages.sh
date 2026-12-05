@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tcp-udp-kernel-buffer-memory-pages.sh — Network Sockstat / TCP/UDP Kernel Buffer Memory Pages.
 #
-# Повторяет панель «TCP/UDP Kernel Buffer Memory Pages» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «TCP/UDP Kernel Buffer Memory Pages».
 # Память TCP/UDP сокетов в страницах.
 #
 # Единица: short. Серии: TCP, UDP.

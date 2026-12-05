@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sockstat-memory-size.sh — Network Sockstat / Sockstat Memory Size.
 #
-# Повторяет панель «Sockstat Memory Size» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Sockstat Memory Size».
 # Память ядра под TCP/UDP/фрагментацию.
 #
 # Единица: bytes. Серии: TCP, UDP, Fragmentation.

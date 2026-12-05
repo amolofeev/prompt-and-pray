@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # hardware-temperature-monitor.sh — Hardware Misc / Hardware Temperature Monitor.
 #
-# Повторяет панель «Hardware Temperature Monitor» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Hardware Temperature Monitor».
 # Температуры сенсоров hwmon и критические пороги.
 #
 # Единица: celsius. Серии: {{ chip_name }} {{ sensor }}, {{ chip_name }} {{ sensor }} Critical.

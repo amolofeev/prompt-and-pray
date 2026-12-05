@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-sectors-discarded-successfully.sh — Storage Disk / Disk Sectors Discarded Successfully.
 #
-# Повторяет панель «Disk Sectors Discarded Successfully» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Sectors Discarded Successfully».
 # Секторы, успешно сброшенные (TRIM) в секунду.
 #
 # Единица: short. Серии: {{device}}.

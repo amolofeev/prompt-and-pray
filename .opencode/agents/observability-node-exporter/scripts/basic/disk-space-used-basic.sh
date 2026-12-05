@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-space-used-basic.sh — Basic CPU / Mem / Net / Disk / Disk Space Used Basic.
 #
-# Повторяет панель «Disk Space Used Basic» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Space Used Basic».
 # Заполнение каждой ФС в % по mountpoint.
 #
 # Единица: percent. Серии: {{mountpoint}}.

@@ -4,7 +4,7 @@ disabled: true
 
 # System Timesync
 
-Строка 6 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 6.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

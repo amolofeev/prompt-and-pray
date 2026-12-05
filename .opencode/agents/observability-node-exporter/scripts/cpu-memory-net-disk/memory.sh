@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # memory.sh — CPU / Memory / Net / Disk / Memory.
 #
-# Повторяет панель «Memory» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Memory».
 # Разбивка памяти: apps, page tables, swap cache, slab, cache, buffers, free, swap used, hardware corrupted.
 #
 # Единица: bytes. Серии: Apps - Memory used by user-space applications, PageTables - Memory used to map between virtual and physical memory addresses, SwapCache - Memory that keeps track of pages that have been fetched from swap but not yet been modified, Slab - Memory used by the kernel to cache data structures for its own use (caches like inode, dentry, etc), Cache - Parked file data (file content) cache, Buffers - Block device (e.g. harddisk) cache, Unused - Free memory unassigned, Swap - Swap space used, Hardware Corrupted - Amount of RAM that the kernel identified as corrupted / not working.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # disk-average-wait-time.sh — Storage Disk / Disk Average Wait Time.
 #
-# Повторяет панель «Disk Average Wait Time» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Disk Average Wait Time».
 # Среднее время обслуживания запроса диском (очередь + сервис), с.
 #
 # Единица: s. Серии: {{device}} - Read, {{device}} - Write.

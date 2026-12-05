@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # file-nodes-size.sh — Storage Filesystem / File Nodes Size.
 #
-# Повторяет панель «File Nodes Size» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «File Nodes Size».
 # Всего inodes по ФС.
 #
 # Единица: short. Серии: {{mountpoint}}.

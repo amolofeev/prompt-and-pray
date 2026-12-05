@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # filesystem-in-readonly-error.sh — Storage Filesystem / Filesystem in ReadOnly / Error.
 #
-# Повторяет панель «Filesystem in ReadOnly / Error» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Filesystem in ReadOnly / Error».
 # ФС в read-only и ошибки устройства (1 = проблема).
 #
 # Единица: bool_yes_no. Серии: {{mountpoint}} - ReadOnly, {{mountpoint}} - Device error.

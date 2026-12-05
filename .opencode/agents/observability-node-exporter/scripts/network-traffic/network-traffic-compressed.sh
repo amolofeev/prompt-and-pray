@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # network-traffic-compressed.sh — Network Traffic / Network Traffic Compressed.
 #
-# Повторяет панель «Network Traffic Compressed» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Network Traffic Compressed».
 # Сжатые пакеты rx/tx (PPP/SLIP и подобные).
 #
 # Единица: pps. Серии: {{device}} - Rx in, {{device}} - Tx out.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pps-frequency-stability.sh — System Timesync / PPS Frequency / Stability.
 #
-# Повторяет панель «PPS Frequency / Stability» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «PPS Frequency / Stability».
 # PPS: частотное смещение и стабильность (джиттер) в Гц.
 #
 # Единица: hertz. Серии: PPS Frequency Offset, PPS Frequency Stability.

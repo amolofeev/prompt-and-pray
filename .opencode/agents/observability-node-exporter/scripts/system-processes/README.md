@@ -4,7 +4,7 @@ disabled: true
 
 # System Processes
 
-Строка 7 дашборда Node Exporter Full (`rYdddlPWk`).
+Строка 7.
 Скрипты повторяют панели этой строки теми же PromQL-выражениями.
 
 ## Общие параметры

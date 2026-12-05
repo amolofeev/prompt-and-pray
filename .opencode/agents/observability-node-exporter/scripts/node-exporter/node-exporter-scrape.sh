@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # node-exporter-scrape.sh — Node Exporter / Node Exporter Scrape.
 #
-# Повторяет панель «Node Exporter Scrape» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Node Exporter Scrape».
 # Успешность коллекторов node_exporter (1 = ок) и textfile-ошибка.
 #
 # Единица: bool. Серии: {{collector}}, textfile.

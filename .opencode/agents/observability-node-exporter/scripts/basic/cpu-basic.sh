@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # cpu-basic.sh — Basic CPU / Mem / Net / Disk / CPU Basic.
 #
-# Повторяет панель «CPU Basic» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «CPU Basic».
 # CPU busy vs idle по типам активности: system, user, iowait, IRQ, прочее, idle (доли, а не %).
 #
 # Единица: percentunit. Серии: Busy System, Busy User, Busy Iowait, Busy IRQs, Busy Other, Idle.

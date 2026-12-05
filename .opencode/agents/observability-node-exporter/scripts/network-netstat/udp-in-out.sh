@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # udp-in-out.sh — Network Netstat / UDP In / Out.
 #
-# Повторяет панель «UDP In / Out» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «UDP In / Out».
 # UDP-датаграммы rx/tx в секунду.
 #
 # Единица: pps. Серии: UDP Rx in, UDP Tx out.

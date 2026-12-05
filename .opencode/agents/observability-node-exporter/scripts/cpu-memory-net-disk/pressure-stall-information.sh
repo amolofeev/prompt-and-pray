@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pressure-stall-information.sh — CPU / Memory / Net / Disk / Pressure Stall Information.
 #
-# Повторяет панель «Pressure Stall Information» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Pressure Stall Information».
 # PSI: some/full по CPU, памяти и IO — насколько задачи стоят в ожидании.
 #
 # Единица: percentunit. Серии: CPU - Some, Memory - Some, Memory - Full, I/O - Some, I/O - Full, IRQ - Full.

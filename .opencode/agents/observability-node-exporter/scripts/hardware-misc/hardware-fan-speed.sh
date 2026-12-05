@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # hardware-fan-speed.sh — Hardware Misc / Hardware Fan Speed.
 #
-# Повторяет панель «Hardware Fan Speed» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Hardware Fan Speed».
 # Обороты вентиляторов (RPM) из hwmon.
 #
 # Единица: rotrpm. Серии: {{ chip_name }} {{ sensor }}.

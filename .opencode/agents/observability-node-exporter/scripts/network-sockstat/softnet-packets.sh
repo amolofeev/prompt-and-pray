@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # softnet-packets.sh — Network Sockstat / Softnet Packets.
 #
-# Повторяет панель «Softnet Packets» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Softnet Packets».
 # Softnet: обработано и дропнуто пакетов по CPU.
 #
 # Единица: pps. Серии: CPU {{cpu}} - Processed, CPU {{cpu}} - Dropped.

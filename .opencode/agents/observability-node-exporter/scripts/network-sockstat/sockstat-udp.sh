@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sockstat-udp.sh — Network Sockstat / Sockstat UDP.
 #
-# Повторяет панель «Sockstat UDP» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «Sockstat UDP».
 # UDP и UDPLite сокеты in-use.
 #
 # Единица: short. Серии: UDPLite - In-Use Sockets, UDP - In-Use Sockets.

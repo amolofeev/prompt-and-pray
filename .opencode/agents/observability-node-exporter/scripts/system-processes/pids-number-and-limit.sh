@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # pids-number-and-limit.sh — System Processes / PIDs Number and Limit.
 #
-# Повторяет панель «PIDs Number and Limit» дашборда Node Exporter Full (rYdddlPWk).
+# Повторяет панель «PIDs Number and Limit».
 # Занятые PID и максимальный лимит.
 #
 # Единица: short. Серии: Number of PIDs, PIDs limit.
