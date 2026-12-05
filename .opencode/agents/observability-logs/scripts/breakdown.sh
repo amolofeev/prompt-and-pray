@@ -74,13 +74,24 @@ if [[ -z "$DS_UID" ]]; then
 fi
 [[ -n "$DS_UID" ]] || die 4 "Loki-датасорс не найден (--ds или LOKI_DATASOURCE_UID)"
 
+# Секунды эпохи из ISO/RFC3339 или 'now'. Портируемо: GNU date (Linux) и
+# BSD date (macOS/bash 3.2). У BSD нет `-d`, нужен `-j -f <fmt>`.
+to_epoch() {
+  local ts="$1" e
+  if [[ -z "$ts" || "$ts" == "now" ]]; then date -u +%s; return 0; fi
+  e="$(date -u -d "$ts" +%s 2>/dev/null)" && { printf '%s' "$e"; return 0; }
+  e="$(date -u -j -f "%Y-%m-%dT%H:%M:%SZ" "$ts" +%s 2>/dev/null)" && { printf '%s' "$e"; return 0; }
+  e="$(date -u -j -f "%Y-%m-%dT%H:%M:%S" "${ts%%Z*}" +%s 2>/dev/null)" && { printf '%s' "$e"; return 0; }
+  return 1
+}
+
 # Интервал: при --since — instant (точно); при --from/--to — точка в --to,
 # чтобы [..] покрыл ровно [from,to].
 if [[ -n "$SINCE" ]]; then
   RANGE="$SINCE"; WIN="последние $SINCE"; TARGS=()
 else
-  a="$(date -u -d "$FROM" +%s)" || die 2 "не разобрать --from"
-  b="$(date -u -d "${TO:-now}" +%s)" || die 2 "не разобрать --to"
+  a="$(to_epoch "$FROM")" || die 2 "не разобрать --from: $FROM"
+  b="$(to_epoch "${TO:-now}")" || die 2 "не разобрать --to: ${TO:-now}"
   RANGE="$((b-a))s"; WIN="$FROM .. ${TO:-now}"
   TARGS=(--from "${TO:-now}" --to "${TO:-now}")
 fi
