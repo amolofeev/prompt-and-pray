@@ -10,9 +10,10 @@
 #   logs.sh -s loki -l error                # ошибки сервиса loki
 #   logs.sh -l warn --op ge --since 30m     # все сервисы, >= warn
 #   logs.sh --grep nvme0n1 --grep compact   # строки, содержащие оба слова
+#   logs.sh -i --grep 'loading|loaded'      # OR по regex, без учёта регистра
 #   logs.sh --grep-not healthcheck --since 2h
-#   logs.sh --mode top --service grafana    # топ сгруппированных сообщений
-#   logs.sh --mode patterns -s loki         # повторяющиеся паттерны
+#   logs.sh --mode top --service grafana    # топ сообщений + время первого/последнего
+#   logs.sh --mode patterns -s loki         # паттерны (fallback на top, если нет API)
 #   logs.sh -o json --limit 20              # машинный вывод gcx
 #
 # Опции:
@@ -20,7 +21,9 @@
 #   -s, --service NAME  Сервис (можно повторять). Без него — все.
 #   -l, --level LEVEL   Уровень: trace|debug|info|warn|error|fatal|critical.
 #       --op OP         Сравнение уровня: eq|ge|ne (по умолчанию eq).
+#   -i                  Игнорировать регистр в --grep/--grep-not.
 #       --grep RE       Оставить строки, содержащие RE (можно повторять, AND).
+#                       RE — regex; альтернативы пиши как 'a|b' (+ -i для регистра).
 #       --grep-not RE   Исключить строки, содержащие RE (можно повторять).
 #       --since DUR     Окно «назад» от now. По умолчанию 1h.
 #       --from TIME     Начало интервала. Альтернатива --since.
@@ -67,6 +70,7 @@ while [[ $# -gt 0 ]]; do
     -s|--service) SERVICES+=("${2:-}"); shift 2 ;;
     -l|--level)  LEVEL="${2:-}"; shift 2 ;;
     --op)        OP="${2:-}"; shift 2 ;;
+    -i)          IGNORE_CASE=1; shift ;;
     --grep)      GREP+=("${2:-}"); shift 2 ;;
     --grep-not)  GREP_NOT+=("${2:-}"); shift 2 ;;
     --since)     SINCE="${2:-}"; shift 2 ;;
@@ -107,21 +111,15 @@ do_query() {
 }
 
 do_top() {
-  local sample="${LIMIT:-5000}" json
+  local sample="${LIMIT:-5000}" json grouped
   json="$(loki_query_json "$LOGQL" "${time_args[@]}" --limit "$sample")" \
     || die 5 "запрос логов не удался"
+  grouped="$(group_messages <<<"$json")"
   if [[ "$OUTPUT" == "json" ]]; then
-    jq -r '.data.result[]?.values[]?.line' <<<"$json" \
-      | jq -Rr '(fromjson? // .) | if type=="object" then (.message // .msg // tostring) else . end' \
-      | sed -E $'s/\x1b\\[[0-9;]*m//g' \
-      | sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.,]+Z?//g; s/\b[0-9a-f]{12,}\b/H/g; s/[0-9]+/N/g' \
-      | sort | uniq -c | sort -rn | head -"$TOP" \
-      | jq -R -s 'split("\n")|map(select(length>0))
-          |map(capture("^ *(?<count>[0-9]+) (?<message>.*)$")
-            |{count:(.count|tonumber), message:.message})'
+    jq '.' <<<"$grouped"
   else
     echo "## Топ сообщений (окно: $(window_label), выборка: $sample)"
-    render_top "$json"
+    render_top <<<"$grouped"
   fi
 }
 
@@ -134,12 +132,9 @@ do_patterns() {
   rc=$?
   set -e
   if [[ $rc -ne 0 ]] || grep -q '"type":"gcx.error"' <<<"$out"; then
-    cat >&2 <<EOF
-patterns недоступны на этом Loki (нужна версия с patterns API и включённым
-pattern-ингестером). Используй logs.sh --mode top — группировка по телу даёт
-тот же результат «какие сообщения повторяются».
-EOF
-    exit 5
+    echo "patterns недоступны на этом Loki (нет patterns API) — отдаю --mode top." >&2
+    do_top
+    return 0
   fi
   if [[ "$OUTPUT" == "json" ]]; then
     jq '.' <<<"$out"

@@ -88,6 +88,35 @@ window_label() {
   fi
 }
 
+# Длительность окна в секундах как LogQL-интервал (для [..] в count_over_time).
+range_interval() {
+  if [[ -n "${SINCE:-}" ]]; then printf '%s' "$SINCE"; return; fi
+  local a b
+  a="$(date -u -d "$FROM" +%s 2>/dev/null)" || die 2 "не разобрать --from: $FROM"
+  b="$(date -u -d "${TO:-now}" +%s 2>/dev/null)" || die 2 "не разобрать --to: ${TO:-now}"
+  printf '%ds' "$(( b - a ))"
+}
+
+# Мгновенный/точечный count_over_time за окно. При --since — обычный instant
+# (точно); при явном --from/--to — оценка в конце окна (--to), чтобы [..]
+# покрыл ровно [from,to], а не последний бакет range-запроса.
+count_json() {   # $1 — готовая метрика LogQL с count_over_time
+  local expr="$1"
+  if [[ -n "${SINCE:-}" ]]; then
+    loki_metrics "$expr"
+  else
+    loki_metrics "$expr" --from "${TO:-now}" --to "${TO:-now}"
+  fi
+}
+
+# Достаёт скаляр из одиночной серии count_json (vector или matrix).
+count_scalar() {
+  local json="$1"
+  jq -r '[.data.result[]?
+      | ((if .value then .value[1] else (.values[-1][1] // "0") end)|tonumber)]
+      | add // 0' <<<"$json"
+}
+
 # Печатает флаги времени для gcx одной строкой (для $( )). Значения времени
 # и длительностей не содержат пробелов, поэтому word-splitting безопасен.
 time_flags_args() {
@@ -104,6 +133,7 @@ time_flags_args() {
 SERVICES=()
 GREP=()
 GREP_NOT=()
+IGNORE_CASE=0
 
 build_selector() {
   local n=${#SERVICES[@]}
@@ -141,12 +171,13 @@ build_level_filter() {
 
 build_line_filters() {
   LINE_FILTERS=""
-  local re
+  local re prefix=""
+  [[ "${IGNORE_CASE:-0}" == "1" ]] && prefix="(?i)"
   for re in ${GREP[@]+"${GREP[@]}"}; do
-    LINE_FILTERS+=" |~ \"$(logql_escape "$re")\""
+    LINE_FILTERS+=" |~ \"${prefix}$(logql_escape "$re")\""
   done
   for re in ${GREP_NOT[@]+"${GREP_NOT[@]}"}; do
-    LINE_FILTERS+=" !~ \"$(logql_escape "$re")\""
+    LINE_FILTERS+=" !~ \"${prefix}$(logql_escape "$re")\""
   done
 }
 
@@ -221,13 +252,31 @@ render_timeline() {
     | awk -F'\t' '{printf "%s  %8d  %s\n", $1, $2, $3}'
 }
 
-# Топ сгруппированных сообщений. $1 — JSON от logs query (streams).
+# Группирует строки streams-JSON в топ сообщений (JSON-массив объектов
+# {message,count,share,first,last}). Нормализует сообщение (ANSI, времена, hex,
+# числа -> N), чтобы одинаковые по смыслу строки сливались.
+group_messages() {
+  jq -c --argjson top "${TOP:-10}" '
+    [ .data.result[]?.values[]?
+      | {ts: (.timestamp|tonumber), line: (.line // "")} ]
+    | (length) as $total
+    | map(. + {msg: (.line
+        | gsub("\\u001b\\[[0-9;]*m";"")
+        | gsub("[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.,]+Z?";"")
+        | gsub("[0-9a-f]{12,}";"H")
+        | gsub("[0-9]+";"N")
+        | (fromjson? // .)
+        | if type=="object" then (.message // .msg // tostring) else . end)})
+    | group_by(.msg)
+    | map({message: .[0].msg, count: length,
+           share: (((length)*1000/($total|if .>0 then . else 1 end)|round)/10),
+           first: ((map(.ts)|min)/1000000000|strftime("%m-%d %H:%M")),
+           last:  ((map(.ts)|max)/1000000000|strftime("%m-%d %H:%M"))})
+    | sort_by(-.count) | .[0:$top]'
+}
+
+# Текстовая печать топа из результата group_messages.
 render_top() {
-  local json="$1"
-  jq -r '.data.result[]?.values[]?.line' <<<"$json" \
-    | jq -Rr '(fromjson? // .) | if type=="object" then (.message // .msg // tostring) else . end' \
-    | sed -E $'s/\x1b\\[[0-9;]*m//g' \
-    | sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.,]+Z?//g; s/\b[0-9a-f]{12,}\b/H/g; s/[0-9]+/N/g' \
-    | sort | uniq -c | sort -rn | head -"${TOP:-10}" \
-    | awk '{c=$1; $1=""; sub(/^ /,""); printf "%8d  %s\n", c, $0}'
+  jq -r '.[] | "\(.count)\t\(.share)\t\(.first)\t\(.last)\t\(.message)"' \
+    | awk -F'\t' '{ printf "%8d  %5s%%  %s..%s\n            %s\n", $1, $2, $3, $4, $5 }'
 }

@@ -7,6 +7,7 @@
 #
 # Использование:
 #   metrics.sh                              # счёт по сервисам за 24h
+#   metrics.sh --mode count --grep error    # одно число: сколько строк с error
 #   metrics.sh --mode timeline --since 6h --step 15m
 #   metrics.sh --mode volume --since 1h     # суммарный объём по шагам
 #   metrics.sh --by container --since 1h    # группировать по другой метке
@@ -14,11 +15,13 @@
 #   metrics.sh --grep nvme0n1 --since 2h    # только строки с подстрокой
 #
 # Опции:
-#       --mode MODE     counts|timeline|volume. По умолчанию counts.
+#       --mode MODE     counts|count|timeline|volume. По умолчанию counts.
+#                       counts — по метке; count — одно число (всего строк).
 #       --by LABEL      Метка группировки. По умолчанию service_name.
 #   -s, --service NAME  Сервис (можно повторять). Без него — все.
 #   -l, --level LEVEL   Уровень: trace|debug|info|warn|error|fatal|critical.
 #       --op OP         Сравнение уровня: eq|ge|ne (по умолчанию eq).
+#   -i                  Игнорировать регистр в --grep/--grep-not.
 #       --grep RE       Оставить строки, содержащие RE (можно повторять).
 #       --grep-not RE   Исключить строки, содержащие RE.
 #       --step DUR      Шаг для timeline/volume. По умолчанию 1h.
@@ -62,6 +65,7 @@ while [[ $# -gt 0 ]]; do
     -s|--service) SERVICES+=("${2:-}"); shift 2 ;;
     -l|--level)  LEVEL="${2:-}"; shift 2 ;;
     --op)        OP="${2:-}"; shift 2 ;;
+    -i)          IGNORE_CASE=1; shift ;;
     --grep)      GREP+=("${2:-}"); shift 2 ;;
     --grep-not)  GREP_NOT+=("${2:-}"); shift 2 ;;
     --step)      STEP="${2:-}"; shift 2 ;;
@@ -81,29 +85,25 @@ check_op
 resolve_ds
 normalize_time
 
-case "$MODE" in counts|timeline|volume) ;; *) die 2 "неизвестный --mode: $MODE (counts|timeline|volume)";; esac
-
-# Диапазон (в секундах) для range-интервала [..] в count_over_time.
-range_interval() {
-  if [[ -n "$SINCE" ]]; then printf '%s' "$SINCE"; return; fi
-  local a b
-  a="$(date -u -d "$FROM" +%s 2>/dev/null)" || die 2 "не разобрать --from: $FROM"
-  b="$(date -u -d "${TO:-now}" +%s 2>/dev/null)" || die 2 "не разобрать --to: $TO"
-  printf '%ds' "$(( b - a ))"
-}
+case "$MODE" in counts|count|timeline|volume) ;; *) die 2 "неизвестный --mode: $MODE (counts|count|timeline|volume)";; esac
 
 sel="$(pipeline_selector)"
 case "$MODE" in
+  count)
+    EXPR="sum(count_over_time($sel [$(range_interval)]))"
+    json="$(count_json "$EXPR")" || die 5 "запрос count не удался"
+    n="$(count_scalar "$json")"
+    if [[ "$OUTPUT" == "json" ]]; then
+      jq -n --argjson n "$n" '{count: $n}'
+    else
+      printf '%s\n' "$n"
+    fi
+    ;;
   counts)
     EXPR="sum by ($BY_LABEL) (count_over_time($sel [$(range_interval)]))"
-    # Инстант-запрос (без флагов времени) отдаёт vector; явный --from/--to —
-    # range (matrix), поэтому просим шаг на всё окно и берём последнее значение.
-    if [[ -n "$SINCE" ]]; then
-      json="$(loki_metrics "$EXPR")" || die 5 "запрос counts не удался"
-    else
-      json="$(loki_metrics "$EXPR" --from "$FROM" ${TO:+--to "$TO"} --step "$(range_interval)")" \
-        || die 5 "запрос counts не удался"
-    fi
+    # Точный счёт за окно: при --since — instant; при --from/--to — оценка в
+    # --to, чтобы [..] покрыл ровно [from,to] (иначе range отдаёт последний бакет).
+    json="$(count_json "$EXPR")" || die 5 "запрос counts не удался"
     if [[ "$OUTPUT" == "json" ]]; then
       jq '[.data.result[]?
           | ((if .value then .value[1] else (.values[-1][1] // "0") end)|tonumber) as $v
