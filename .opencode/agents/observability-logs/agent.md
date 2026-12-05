@@ -73,13 +73,20 @@ permissions:
 - **`discover.sh`** — карта: Loki-датасорсы и готовые фильтры `label=value`
   (по строке на значение). Отсюда берёшь `uid` для `--ds` и имена меток.
   `gcx logs labels` окно не применяет — список меток глобальный.
+  Флаги: `--since DUR` / `--from T`+`--to T`, `--ds UID`, `--json`.
 - **`breakdown.sh`** — **сколько** логов: `sum by (<--by>, detected_level)`
   за окно. Ось Y — `--by <метка>`, ось X — всегда уровень. Даёт крест-таблицу
   с `TOTAL` по строке и колонке.
+  Флаги: `-f SEL` (LogQL), `-b|-by|--by LABEL`, `--time DUR` / `--since DUR` /
+  `--from T`+`--to T`, `--ds UID`, `--long`, `--json`.
 - **`lines.sh`** — **сами строки**: по событию на строку, тело как есть
   (JSON только внутри). `-f` обязателен.
+  Флаги: `-f SEL` (обязателен), `--grep RE`, `-n|--limit N`,
+  `--label L1,L2`, `--ts`, `--time DUR` / `--since DUR` / `--from T`+`--to T`,
+  `--ds UID`, `--json`.
 
-Полные флаги — `.opencode/agents/observability-logs/scripts/<имя>.sh --help`.
+**Флаги выше — полные и актуальные, звать `<скрипт> -h` не нужно.**
+
 
 ```bash
 .opencode/agents/observability-logs/scripts/discover.sh

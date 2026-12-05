@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# [AI] DRAFT (независимый). Разрез логов: время — только фильтр, -f —
+# [AI] breakdown.sh — разрез логов: время — только фильтр, -f —
 # произвольный LogQL, --by — ОСЬ Y. Ось X всегда уровень лога (detected_level).
 #
 # Ядро запроса:
@@ -8,12 +8,12 @@
 # Время осью не является — только окно фильтрации (--time/--since/--from/--to).
 #
 # Использование:
-#   breakdown.sh --time 6h -f '{service_name=~".+"}' -by service_name
-#   breakdown.sh --time 24h -f '{service_name=~".+"} | detected_level="error"' -by service_name
-#   breakdown.sh --time 6h -f '{service_name=~".+"}' -by job
-#   breakdown.sh --from 2026-12-02T13:03:25Z --to 2026-12-02T15:30:51Z -by service_name
-#   breakdown.sh --time 6h -by service_name --long
-#   breakdown.sh --time 6h -by service_name --json
+#   breakdown.sh --time 6h -f '{service_name=~".+"}' --by service_name
+#   breakdown.sh --time 24h -f '{service_name=~".+"} | detected_level="error"' --by service_name
+#   breakdown.sh --time 6h -f '{service_name=~".+"}' --by job
+#   breakdown.sh --from 2026-12-02T13:03:25Z --to 2026-12-02T15:30:51Z --by service_name
+#   breakdown.sh --time 6h --by service_name --long
+#   breakdown.sh --time 6h --by service_name --json
 #
 # Флаги:
 #   -f, --filter SEL   LogQL-фильтр: селектор {…} и, опционально, пайплайн
