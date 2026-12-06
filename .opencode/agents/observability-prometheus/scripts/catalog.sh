@@ -54,8 +54,20 @@ done
 command -v gcx >/dev/null 2>&1 || die 3 "не найден gcx"
 command -v jq  >/dev/null 2>&1 || die 3 "не найден jq"
 
+# gcx пишет подсказки и ошибки в stderr. При успехе подсказки не нужны, а при
+# ошибке её надо показать. Поэтому stderr ловим и печатаем только при сбое.
+gcx_err="$(mktemp "${TMPDIR:-/tmp}/catalog.XXXXXX")"
+trap 'rm -f "$gcx_err"' EXIT
+run_gcx() {
+  local status=0
+  RUN_OUT="$("$@" 2>"$gcx_err")" || status=$?
+  if [[ "$status" -ne 0 ]]; then cat "$gcx_err" >&2; fi
+  return "$status"
+}
+
 if [[ -z "$DS_UID" ]]; then
-  DS_UID="$(gcx datasources list -o json 2>/dev/null \
+  run_gcx gcx datasources list -o json || die 5 "gcx datasources list завершился с ошибкой"
+  DS_UID="$(printf '%s' "$RUN_OUT" \
     | jq -s 'map(select(has("datasources")))|last|.datasources // []' \
     | jq -r '[.[] | select(.type=="prometheus")][0].uid // empty')"
 fi
@@ -64,12 +76,16 @@ fi
 # Имена: metadata даёт тип/help, но НЕ отдаёт серии-суффиксы гистограмм/сводок
 # (_bucket/_count/_sum). list-names их знает. Берём объединение: тип — из
 # metadata; для суффиксов без метаданных наследуем тип базовой метрики.
-md="$(gcx metrics metadata -d "$DS_UID" -o json 2>/dev/null \
-  | jq -s 'map(select(has("data")))|last // {}')"
+run_gcx gcx metrics metadata -d "$DS_UID" -o json || die 5 "gcx metrics metadata завершилась с ошибкой"
+md="$(printf '%s' "$RUN_OUT" | jq -s 'map(select(has("data")))|last // {}')"
 [[ "$(printf '%s' "$md" | jq -r '.status // empty')" == "success" ]] || die 5 "metadata не удалась"
 
-names="$(gcx metrics list-names -d "$DS_UID" --limit 0 -o json 2>/dev/null \
-  | jq -s 'map(select(has("data")))|last|.data // []')"
+if run_gcx gcx metrics list-names -d "$DS_UID" --limit 0 -o json; then
+  names="$(printf '%s' "$RUN_OUT" | jq -s 'map(select(has("data")))|last|.data // []')"
+else
+  printf '%s: предупреждение: gcx metrics list-names завершился с ошибкой — беру имена из metadata\n' "$PROG" >&2
+  names='[]'
+fi
 [[ "$(printf '%s' "$names" | jq 'length')" != "0" ]] || names="$(printf '%s' "$md" | jq -c '.data|keys')"
 
 rows="$(jq -cn --argjson md "$(printf '%s' "$md" | jq -c '.data')" \
